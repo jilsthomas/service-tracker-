@@ -1,0 +1,604 @@
+﻿@model List<HelpdeskModule.Models.ServiceTracker>
+@using System.Linq
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Tickets</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --dark: #1e1e2e;
+            --darker: #161622;
+            --light: #f8f9fa;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ffc107;
+            --card-bg: rgba(30, 30, 46, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11.25px; /* 15px * 0.75 */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px; /* 1400px * 0.75 */
+            margin: 0 auto;
+            padding: 18.75px; /* 25px * 0.75 */
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(9px); /* 12px * 0.75 */
+            border-radius: 15px; /* 20px * 0.75 */
+            box-shadow: 0 18.75px 37.5px -9px rgba(0, 0, 0, 0.5); /* 25px * 0.75, 50px * 0.75, -12px * 0.75 */
+            border: 0.75px solid var(--card-border); /* 1px * 0.75 */
+            padding: 18.75px; /* 25px * 0.75 */
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .form-header {
+            margin-bottom: 18.75px; /* 25px * 0.75 */
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 1.65rem; /* 2.2rem * 0.75 */
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent), #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 6px; /* 8px * 0.75 */
+        }
+
+        .form-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.75rem; /* 1rem * 0.75 */
+        }
+
+        .alert {
+            padding: 9px 13.5px; /* 12px * 0.75, 18px * 0.75 */
+            border-radius: 7.5px; /* 10px * 0.75 */
+            margin-bottom: 15px; /* 20px * 0.75 */
+            font-size: 0.675rem; /* 0.9rem * 0.75 */
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px; /* 8px * 0.75 */
+            color: var(--light);
+        }
+
+        .alert-success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 0.75px solid var(--success); /* 1px * 0.75 */
+            color: #a5d6a7;
+        }
+
+        .alert-warning {
+            background: rgba(255, 193, 7, 0.2);
+            border: 0.75px solid var(--warning); /* 1px * 0.75 */
+            color: #ffecb3;
+        }
+
+        .alert-danger {
+            background: rgba(244, 67, 54, 0.2);
+            border: 0.75px solid var(--danger); /* 1px * 0.75 */
+            color: #ff8a80;
+        }
+
+        .form-group {
+            margin-bottom: 11.25px; /* 15px * 0.75 */
+        }
+
+        .form-control, .form-select {
+            width: 100%;
+            padding: 7.5px 9px; /* 10px * 0.75, 12px * 0.75 */
+            border-radius: 6px; /* 8px * 0.75 */
+            background: rgba(255, 255, 255, 0.08);
+            border: 0.75px solid rgba(255, 255, 255, 0.1); /* 1px * 0.75 */
+            color: var(--light);
+            font-size: 0.675rem; /* 0.9rem * 0.75 */
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+            user-select: auto;
+        }
+
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2.25px rgba(67, 97, 238, 0.2); /* 3px * 0.75 */
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--light);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn {
+            padding: 7.5px 13.5px; /* 10px * 0.75, 18px * 0.75 */
+            border-radius: 6px; /* 8px * 0.75 */
+            font-size: 0.675rem; /* 0.9rem * 0.75 */
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4.5px; /* 6px * 0.75 */
+            border: none;
+            color: var(--light);
+            pointer-events: auto;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1.5px); /* -2px * 0.75 */
+            box-shadow: 0 3px 7.5px rgba(67, 97, 238, 0.3); /* 4px * 0.75, 10px * 0.75 */
+        }
+
+        .btn-secondary {
+            background: rgba(108, 117, 125, 0.2);
+            border: 0.75px solid rgba(255, 255, 255, 0.1); /* 1px * 0.75 */
+        }
+
+        .btn-secondary:hover {
+            background: rgba(108, 117, 125, 0.4);
+            transform: translateY(-1.5px); /* -2px * 0.75 */
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #2e7d32);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-1.5px); /* -2px * 0.75 */
+            box-shadow: 0 3px 7.5px rgba(76, 175, 80, 0.3); /* 4px * 0.75, 10px * 0.75 */
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #e0a800);
+            color: #212529;
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-1.5px); /* -2px * 0.75 */
+            box-shadow: 0 3px 7.5px rgba(255, 193, 7, 0.3); /* 4px * 0.75, 10px * 0.75 */
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #17a2b8, #117a8b);
+        }
+
+        .btn-info:hover {
+            transform: translateY(-1.5px); /* -2px * 0.75 */
+            box-shadow: 0 3px 7.5px rgba(23, 162, 184, 0.3); /* 4px * 0.75, 10px * 0.75 */
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #a71d2a);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-1.5px); /* -2px * 0.75 */
+            box-shadow: 0 3px 7.5px rgba(244, 67, 54, 0.3); /* 4px * 0.75, 10px * 0.75 */
+        }
+
+        .btn-sm {
+            padding: 4.5px 7.5px; /* 6px * 0.75, 10px * 0.75 */
+            font-size: 0.6rem; /* 0.8rem * 0.75 */
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 15px; /* 20px * 0.75 */
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 9px; /* 12px * 0.75 */
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 9px; /* 12px * 0.75 */
+            text-align: left;
+            border-bottom: 0.75px solid rgba(255, 255, 255, 0.1); /* 1px * 0.75 */
+            color: var(--light);
+            font-size: 0.675rem; /* 0.9rem * 0.75 */
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.6375rem; /* 0.85rem * 0.75 */
+        }
+
+        tr {
+            transition: background 0.3s ease;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .badge {
+            padding: 3.75px 7.5px; /* 5px * 0.75, 10px * 0.75 */
+            font-size: 0.6rem; /* 0.8rem * 0.75 */
+            border-radius: 6px; /* 8px * 0.75 */
+            font-weight: 500;
+        }
+
+        .badge.bg-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge.bg-warning {
+            background: var(--warning);
+            color: #212529;
+        }
+
+        .badge.bg-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 6px; /* 8px * 0.75 */
+            flex-wrap: wrap;
+        }
+
+        .no-tickets {
+            text-align: center;
+            padding: 30px 0; /* 40px * 0.75 */
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .no-tickets img {
+            max-width: 187.5px; /* 250px * 0.75 */
+            margin-bottom: 11.25px; /* 15px * 0.75 */
+            border-radius: 7.5px; /* 10px * 0.75 */
+        }
+
+        @@media (max-width: 744px) { /* 992px * 0.75 */
+            .container {
+                padding: 11.25px; /* 15px * 0.75 */
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @@media (max-width: 576px) { /* 768px * 0.75 */
+            .form-header h1 {
+                font-size: 1.35rem; /* 1.8rem * 0.75 */
+            }
+
+            .form-header p {
+                font-size: 0.675rem; /* 0.9rem * 0.75 */
+            }
+
+            .row.align-items-end {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .row.align-items-end > div {
+                margin-bottom: 7.5px; /* 10px * 0.75 */
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+                font-size: 0.6375rem; /* 0.85rem * 0.75 */
+                padding: 7.5px; /* 10px * 0.75 */
+            }
+
+            .top-buttons .btn {
+                padding: 6px 10px; /* Reduced for single-line fit */
+                font-size: 0.6rem; /* 0.8rem * 0.75 */
+            }
+
+            .table {
+                display: table;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tr {
+                display: block;
+                margin-bottom: 11.25px; /* 15px * 0.75 */
+                border: 0.75px solid rgba(255, 255, 255, 0.1); /* 1px * 0.75 */
+                border-radius: 6px; /* 8px * 0.75 */
+                padding: 7.5px; /* 10px * 0.75 */
+            }
+
+            td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 6px 7.5px; /* 8px * 0.75, 10px * 0.75 */
+                font-size: 0.675rem; /* 0.9rem * 0.75 */
+                border: none;
+                color: var(--light);
+            }
+
+            td:before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: rgba(255, 255, 255, 0.9);
+                flex: 1;
+                text-transform: uppercase;
+            }
+
+            td:last-child {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-buttons {
+                width: 100%;
+            }
+
+            .action-buttons .btn {
+                width: 100%;
+                margin-bottom: 3.75px; /* 5px * 0.75 */
+            }
+
+            .no-tickets img {
+                max-width: 150px; /* 200px * 0.75 */
+            }
+
+            .no-tickets p {
+                font-size: 0.675rem; /* 0.9rem * 0.75 */
+            }
+        }
+
+        @@media (max-width: 360px) { /* 480px * 0.75 */
+            .form-header h1 {
+                font-size: 1.125rem; /* 1.5rem * 0.75 */
+            }
+
+            .form-control, .form-select {
+                font-size: 0.6375rem; /* 0.85rem * 0.75 */
+                padding: 6px 7.5px; /* 8px * 0.75, 10px * 0.75 */
+            }
+
+            .btn {
+                font-size: 0.6rem; /* 0.8rem * 0.75 */
+                padding: 6px; /* 8px * 0.75 */
+            }
+
+            .top-buttons .btn {
+                padding: 5px 8px; /* Further reduced for small screens */
+                font-size: 0.5625rem; /* 0.75rem * 0.75 */
+            }
+        }
+
+        select.form-select option {
+            background: rgba(30, 30, 46, 0.95);
+            color: var(--light);
+        }
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); } /* 20px * 0.75 */
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="form-header">
+                <h1>Support Tickets</h1>
+                <p>View and manage all support tickets</p>
+            </div>
+
+            @if (TempData["TicketID"] != null)
+            {
+                <script>
+                    alert("Ticket Created Successfully! Ticket ID: @TempData["TicketID"]");
+                    @TempData.Remove("TicketID");
+                </script>
+            }
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (TempData["Warning"] != null)
+            {
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i> @TempData["Warning"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+                </div>
+            }
+
+            <!-- Search Form -->
+            <form asp-action="Index" method="get" class="mb-3"> 
+                <div class="row align-items-end">
+                    <div class="col-md-3 mb-1.5"> 
+                        <div class="form-group">
+                            <input type="text" name="searchTerm" class="form-control" placeholder="Search by Ticket ID or Employee ID" value="@ViewBag.SearchTerm" />
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-1.5"> 
+                        <div class="form-group">
+                            <select name="statusFilter" class="form-select" asp-items="ViewBag.StatusList">
+                                <option value="">All Statuses</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2 mb-1.5"> 
+                        <div class="form-group">
+                            <input type="date" name="startDate" class="form-control" value="@ViewBag.StartDate" />
+                        </div>
+                    </div>
+                    <div class="col-md-2 mb-1.5"> 
+                        <div class="form-group">
+                            <input type="date" name="endDate" class="form-control" value="@ViewBag.EndDate" />
+                        </div>
+                    </div>
+                    <div class="col-md-2 mb-1.5">
+                        <div class="form-group">
+                            <select name="sortOrder" class="form-select">
+                                @{
+                                    var sortOptions = new[]
+                                    {
+                                        new { Value = "desc", Text = "Newest First" },
+                                        new { Value = "asc", Text = "Oldest First" }
+                                    };
+                                    foreach (var option in sortOptions)
+                                    {
+                                        if (ViewBag.SortOrder == option.Value)
+                                        {
+                                            <option value="@option.Value" selected>@option.Text</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@option.Value">@option.Text</option>
+                                        }
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-1.5 top-buttons d-flex justify-content-end gap-1 flex-nowrap"> 
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                        <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-undo"></i> Reset</a>
+                        <a asp-action="ExportToExcel" asp-route-searchTerm="@ViewBag.SearchTerm" asp-route-statusFilter="@ViewBag.StatusFilter" asp-route-startDate="@ViewBag.StartDate" asp-route-endDate="@ViewBag.EndDate" asp-route-sortOrder="@ViewBag.SortOrder" class="btn btn-success"><i class="fas fa-file-excel"></i> Export to Excel</a>
+                    </div>
+                </div>
+            </form>
+
+            @if (Model.Count == 0)
+            {
+                <div class="no-tickets">
+                    <img src="~/not-found.gif" alt="Not Found" />
+                    <p>No tickets found. Try adjusting your search or create a new ticket.</p>
+                    <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus"></i> Create New Ticket</a>
+                </div>
+            }
+            else
+            {
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th data-label="Ticket ID">Ticket ID</th>
+                            <th data-label="Employee ID">Employee ID</th>
+                            <th data-label="Employee Name">Employee Name</th>
+                            <th data-label="Problem Type">Problem Type</th>
+                            <th data-label="Sub-Category">Sub-Category</th>
+                            <th data-label="Status">Status</th>
+                            <th data-label="Submission Date">Submission Date</th>
+                            <th data-label="Actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td data-label="Ticket ID">@item.TicketID</td>
+                                <td data-label="Employee ID">@item.EmployeeID</td>
+                                <td data-label="Employee Name">@(item.EMP_NAME ?? "Unknown")</td>
+                                <td data-label="Problem Type">@item.ProblemType</td>
+                                <td data-label="Sub-Category">@item.SubCategory</td>
+                                <td data-label="Status">
+                                    @if (item.Resolved == 'Y')
+                                    {
+                                        <span class="badge bg-success">Resolved</span>
+                                    }
+                                    else if (item.Hold == 'Y')
+                                    {
+                                        <span class="badge bg-warning">On Hold</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Pending</span>
+                                    }
+                                </td>
+                                <td data-label="Submission Date">@item.SubmissionDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td data-label="Actions" class="action-buttons">
+                                    <a asp-action="Edit" asp-route-id="@item.TicketID" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Edit</a>
+                                    <a asp-action="Details" asp-route-id="@item.TicketID" class="btn btn-info btn-sm"><i class="fas fa-info-circle"></i> Details</a>
+                                    @if (Context.Session.GetString("Role") == "Admin")
+                                    {
+                                        <a asp-action="Delete" asp-route-id="@item.TicketID" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Delete</a>
+                                    }
+                                    <a asp-action="UpdateStatus" asp-route-ticketId="@item.TicketID" asp-route-currentStatus="@(item.Resolved == 'Y' ? "Resolved" : item.Hold == 'Y' ? "Hold" : "Pending")" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-sync"></i> Update Status
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    @section Scripts {
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+        <script>
+            $(document).ready(function () {
+                try {
+                    console.log('Index page loaded.');
+
+                    // Set status filter value
+                    $('select[name="statusFilter"]').val('@ViewBag.StatusFilter');
+
+                    // Fade out alerts
+                    $('.alert-success, .alert-warning, .alert-danger').delay(2250).fadeOut(); /* 3000 * 0.75 */
+                } catch (error) {
+                    console.error('Error in Index page script: ' + error.message);
+                    alert('Script error: ' + error.message);
+                }
+            });
+        </script>
+    }
+</body>
+</html>

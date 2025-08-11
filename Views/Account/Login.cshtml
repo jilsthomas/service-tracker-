@@ -1,0 +1,833 @@
+﻿@model HelpdeskModule.Models.EmployeeRegistration
+@{
+    Layout = null; // Hides the navbar
+    ViewData["Title"] = "Login";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HelpdeskModule</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --dark: #1e1e2e;
+            --darker: #161622;
+            --light: #f8f9fa;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ffc107;
+            --card-bg: rgba(30, 30, 46, 0.85);
+            --card-border: rgba(255, 255, 255, 0.15);
+            --glow: rgba(72, 149, 239, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Splash Screen Styles */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: splashFadeOut 0.75s ease-in-out 2.25s forwards; /* 1s * 0.75, 3s * 0.75 */
+        }
+
+        .splash-content {
+            text-align: center;
+            color: var(--light);
+        }
+
+        .splash-logo {
+            width: 90px; /* 120px * 0.75 */
+            height: 90px; /* 120px * 0.75 */
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            margin: 0 auto 22.5px; /* 30px * 0.75 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.25rem; /* 3rem * 0.75 */
+            color: white;
+            animation: logoSpin 1.5s ease-in-out infinite; /* 2s * 0.75 */
+            box-shadow: 0 0 30px rgba(72, 149, 239, 0.5); /* 40px * 0.75 */
+        }
+
+        .splash-title {
+            font-size: 1.875rem; /* 2.5rem * 0.75 */
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px; /* 20px * 0.75 */
+            animation: titleSlideUp 0.75s ease-out 0.375s both; /* 1s * 0.75, 0.5s * 0.75 */
+        }
+
+        .splash-subtitle {
+            font-size: 0.9rem; /* 1.2rem * 0.75 */
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px; /* 40px * 0.75 */
+            animation: subtitleSlideUp 0.75s ease-out 0.75s both; /* 1s * 0.75, 1s * 0.75 */
+        }
+
+        .loading-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px; /* 8px * 0.75 */
+            animation: loadingFadeIn 0.75s ease-out 1.125s both; /* 1s * 0.75, 1.5s * 0.75 */
+        }
+
+        .dot {
+            width: 9px; /* 12px * 0.75 */
+            height: 9px; /* 12px * 0.75 */
+            background: var(--accent);
+            border-radius: 50%;
+            animation: dotBounce 1.05s ease-in-out infinite; /* 1.4s * 0.75 */
+        }
+
+        .dot:nth-child(1) { animation-delay: -0.24s; } /* -0.32s * 0.75 */
+        .dot:nth-child(2) { animation-delay: -0.12s; } /* -0.16s * 0.75 */
+        .dot:nth-child(3) { animation-delay: 0s; }
+
+        .progress-line {
+            width: 150px; /* 200px * 0.75 */
+            height: 2.25px; /* 3px * 0.75 */
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 1.5px; /* 2px * 0.75 */
+            margin: 22.5px auto 0; /* 30px * 0.75 */
+            overflow: hidden;
+            animation: progressFadeIn 0.75s ease-out 1.5s both; /* 1s * 0.75, 2s * 0.75 */
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            border-radius: 1.5px; /* 2px * 0.75 */
+            animation: progressFill 1.5s ease-out 1.5s forwards; /* 2s * 0.75, 2s * 0.75 */
+        }
+
+        /* Main content initially hidden */
+        .main-content {
+            opacity: 0;
+            animation: mainContentFadeIn 0.75s ease-out 2.625s forwards; /* 1s * 0.75, 3.5s * 0.75 */
+        }
+
+        /* Rest of your existing styles with scaled dimensions */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 11.25px; /* 15px * 0.75 */
+            position: relative;
+            perspective: 750px; /* 1000px * 0.75 */
+        }
+
+        .container-fluid {
+            width: 100%;
+            max-width: 900px; /* 1200px * 0.75 */
+            display: flex;
+            border-radius: 12px; /* 16px * 0.75 */
+            overflow: hidden;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5); /* 8px * 0.75, 32px * 0.75 */
+        }
+
+        .left-container {
+            flex: 1;
+            background: var(--card-bg);
+            backdrop-filter: blur(11.25px); /* 15px * 0.75 */
+            border-right: 0.75px solid var(--card-border); /* 1px * 0.75 */
+            padding: 30px; /* 40px * 0.75 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: scaleIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s both; /* 0.8s * 0.75, 0.2s * 0.75 */
+            -webkit-animation: scaleIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s both;
+        }
+
+        .form-box {
+            width: 100%;
+            max-width: 315px; /* 420px * 0.75 */
+            padding: 22.5px; /* 30px * 0.75 */
+            background: var(--card-bg);
+            border-radius: 9px; /* 12px * 0.75 */
+            box-shadow: 0 4.5px 11.25px rgba(0, 0, 0, 0.4), inset 0 0.75px 1.5px rgba(255, 255, 255, 0.1); /* 6px * 0.75, 15px * 0.75, 1px * 0.75, 2px * 0.75 */
+            border: 0.75px solid var(--card-border); /* 1px * 0.75 */
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* 0.4s * 0.75 */
+        }
+
+        .form-box:hover {
+            transform: translateY(-6px); /* -8px * 0.75 */
+            box-shadow: 0 9px 18px rgba(0, 0, 0, 0.7), 0 0 15px var(--glow); /* 12px * 0.75, 24px * 0.75, 20px * 0.75 */
+        }
+
+        .toggle-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 9px; /* 12px * 0.75 */
+            margin-bottom: 18.75px; /* 25px * 0.75 */
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px; /* 8px * 0.75 */
+            border-radius: 18.75px; /* 25px * 0.75 */
+            border: 0.75px solid var(--card-border); /* 1px * 0.75 */
+        }
+
+        .toggle-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--light);
+            font-size: 0.7125rem; /* 0.95rem * 0.75 */
+            font-weight: 600;
+            cursor: pointer;
+            padding: 7.5px 15px; /* 10px * 0.75, 20px * 0.75 */
+            border-radius: 15px; /* 20px * 0.75 */
+            transition: all 0.225s ease; /* 0.3s * 0.75 */
+            box-shadow: 0 1.5px 3.75px rgba(0, 0, 0, 0.3); /* 2px * 0.75, 5px * 0.75 */
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light);
+            box-shadow: inset 0 1.5px 3.75px rgba(0, 0, 0, 0.4); /* 2px * 0.75, 5px * 0.75 */
+        }
+
+        .toggle-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--accent);
+            transform: translateY(-1.5px); /* -2px * 0.75 */
+        }
+
+        .form-container {
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        .right-container {
+            flex: 1;
+            background: linear-gradient(45deg, var(--dark), var(--darker));
+            color: var(--light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px; /* 40px * 0.75 */
+            text-align: center;
+            animation: scaleIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s both; /* 0.8s * 0.75, 0.4s * 0.75 */
+            -webkit-animation: scaleIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s both;
+        }
+
+        .right-container h1 {
+            font-size: 1.875rem; /* 2.5rem * 0.75 */
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent), #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px; /* 20px * 0.75 */
+            text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.3); /* 2px * 0.75, 4px * 0.75 */
+        }
+
+        .right-container p {
+            font-size: 0.825rem; /* 1.1rem * 0.75 */
+            font-weight: 400;
+            line-height: 1.6;
+            opacity: 0.85;
+        }
+
+        .logo {
+            position: absolute;
+            top: 15px; /* 20px * 0.75 */
+            left: 15px; /* 20px * 0.75 */
+            max-width: 75px; /* 100px * 0.75 */
+            height: auto;
+            z-index: 10;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 6px; /* 8px * 0.75 */
+            padding: 6px; /* Reduced from 12px */
+            font-size: 0.6rem; /* Reduced from 1.1rem */
+            font-weight: 600;
+            color: var(--light);
+            width: 48%; /* Equal width for buttons */
+            transition: transform 0.225s ease, box-shadow 0.225s ease; /* 0.3s * 0.75 */
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2.25px); /* -3px * 0.75 */
+            box-shadow: 0 4.5px 9px rgba(0, 0, 0, 0.5), 0 0 11.25px var(--glow); /* 6px * 0.75, 12px * 0.75, 15px * 0.75 */
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2.25px 4.5px rgba(0, 0, 0, 0.4); /* 3px * 0.75, 6px * 0.75 */
+        }
+
+        .alert-danger {
+            background: rgba(244, 67, 54, 0.2);
+            backdrop-filter: blur(7.5px); /* 10px * 0.75 */
+            border: 0.75px solid rgba(244, 67, 54, 0.5); /* 1px * 0.75 */
+            color: var(--light);
+            font-weight: 500;
+            border-radius: 6px; /* 8px * 0.75 */
+            padding: 9px; /* 12px * 0.75 */
+            margin-bottom: 15px; /* 20px * 0.75 */
+            text-align: center;
+            animation: fadeIn 0.45s ease-out; /* 0.6s * 0.75 */
+        }
+
+        .alert-success {
+            background: rgba(76, 175, 80, 0.2);
+            backdrop-filter: blur(7.5px); /* 10px * 0.75 */
+            border: 0.75px solid rgba(76, 175, 80, 0.5); /* 1px * 0.75 */
+            color: var(--light);
+            font-weight: 500;
+            border-radius: 6px; /* 8px * 0.75 */
+            padding: 9px; /* 12px * 0.75 */
+            margin-bottom: 15px; /* 20px * 0.75 */
+            text-align: center;
+            animation: fadeIn 0.45s ease-out; /* 0.6s * 0.75 */
+        }
+
+        .alert .btn-close {
+            filter: invert(1) opacity(0.7);
+            padding: 9px; /* 12px * 0.75 */
+        }
+
+        .form-label {
+            font-size: 0.675rem; /* 1rem * 0.75 */
+            font-weight: 600;
+            color: var(--light);
+            margin-bottom: 6px; /* 8px * 0.75 */
+            background: linear-gradient(to right, var(--accent), var(--light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .input-group-text {
+            background: rgba(255, 255, 255, 0.1);
+            border: 0.75px solid var(--card-border); /* 1px * 0.75 */
+            color: var(--light);
+            border-radius: 4.5px 0 0 4.5px; /* 6px * 0.75 */
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 0.75px solid var(--card-border); /* 1px * 0.75 */
+            color: var(--light);
+            border-radius: 6px; /* 8px * 0.75 */
+            padding: 9px; /* 12px * 0.75 */
+            font-size: 0.675rem; /* 1rem * 0.75 */
+            font-weight: 400;
+            transition: border-color 0.225s ease, box-shadow 0.225s ease; /* 0.3s * 0.75 */
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+            box-shadow: 0 0 7.5px var(--glow); /* 10px * 0.75 */
+            color: var(--light);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .password-strength {
+            margin-top: 7.5px; /* 10px * 0.75 */
+        }
+
+        .progress {
+            height: 6px; /* 8px * 0.75 */
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px; /* 4px * 0.75 */
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            transition: width 0.375s ease, background-color 0.375s ease; /* 0.5s * 0.75 */
+        }
+
+        .text-muted {
+            color: rgba(255, 255, 255, 0.7) !important;
+            font-size: 0.675rem; /* 0.9rem * 0.75 */
+            font-weight: 500;
+        }
+
+        #strength-text {
+            font-weight: 600;
+        }
+
+        @@media (max-width: 744px) { /* 992px * 0.75 */
+            .container-fluid {
+                flex-direction: column;
+                height: auto;
+                max-width: 450px; /* 600px * 0.75 */
+            }
+
+            .left-container, .right-container {
+                flex: none;
+                width: 100%;
+                padding: 22.5px; /* 30px * 0.75 */
+                border-right: none;
+                border-bottom: 0.75px solid var(--card-border); /* 1px * 0.75 */
+            }
+
+            .right-container {
+                border-bottom: none;
+            }
+
+            .splash-title {
+                font-size: 1.5rem; /* 2rem * 0.75 */
+            }
+
+            .splash-logo {
+                width: 75px; /* 100px * 0.75 */
+                height: 75px; /* 100px * 0.75 */
+                font-size: 1.875rem; /* 2.5rem * 0.75 */
+            }
+        }
+
+        @@media (max-width: 576px) { /* 768px * 0.75 */
+            .container-fluid {
+                padding: 15px; /* 20px * 0.75 */
+            }
+
+            .form-box {
+                padding: 15px; /* 20px * 0.75 */
+            }
+
+            .right-container h1 {
+                font-size: 1.5rem; /* 2rem * 0.75 */
+            }
+
+            .right-container p {
+                font-size: 0.75rem; /* 1rem * 0.75 */
+            }
+
+            .form-control {
+                padding: 7.5px; /* 10px * 0.75 */
+                font-size: 0.7125rem; /* 0.95rem * 0.75 */
+            }
+
+            .btn-primary {
+                padding: 4.5px; /* Reduced from 10px */
+                font-size: 0.5625rem; /* Reduced from 1rem */
+                width: 48%; /* Equal width for buttons */
+            }
+
+            .toggle-btn {
+                padding: 6px 11.25px; /* 8px * 0.75, 15px * 0.75 */
+                font-size: 0.675rem; /* 0.9rem * 0.75 */
+            }
+
+            .splash-title {
+                font-size: 1.35rem; /* 1.8rem * 0.75 */
+            }
+
+            .splash-subtitle {
+                font-size: 0.75rem; /* 1rem * 0.75 */
+            }
+        }
+
+        @@media (max-width: 360px) { /* 480px * 0.75 */
+            .container-fluid {
+                padding: 11.25px; /* 15px * 0.75 */
+            }
+
+            .form-box {
+                padding: 11.25px; /* 15px * 0.75 */
+            }
+
+            .right-container h1 {
+                font-size: 1.2rem; /* 1.6rem * 0.75 */
+            }
+
+            .right-container p {
+                font-size: 0.675rem; /* 0.9rem * 0.75 */
+            }
+
+            .form-label {
+                font-size: 0.675rem; /* 0.9rem * 0.75 */
+            }
+
+            .form-control {
+                padding: 6px; /* 8px * 0.75 */
+                font-size: 0.675rem; /* 0.9rem * 0.75 */
+            }
+
+            .btn-primary {
+                padding: 4.5px; /* Reduced from 8px */
+                font-size: 0.5625rem; /* Reduced from 0.95rem */
+                width: 48%; /* Equal width for buttons */
+            }
+
+            .toggle-btn {
+                padding: 4.5px 9px; /* 6px * 0.75, 12px * 0.75 */
+                font-size: 0.6375rem; /* 0.85rem * 0.75 */
+            }
+
+            .logo {
+                max-width: 60px; /* 80px * 0.75 */
+                top: 11.25px; /* 15px * 0.75 */
+                left: 11.25px; /* 15px * 0.75 */
+            }
+
+            .alert {
+                font-size: 0.675rem; /* 0.9rem * 0.75 */
+                padding: 7.5px; /* 10px * 0.75 */
+            }
+
+            .splash-title {
+                font-size: 1.125rem; /* 1.5rem * 0.75 */
+            }
+
+            .splash-subtitle {
+                font-size: 0.675rem; /* 0.9rem * 0.75 */
+            }
+
+            .splash-logo {
+                width: 60px; /* 80px * 0.75 */
+                height: 60px; /* 80px * 0.75 */
+                font-size: 1.5rem; /* 2rem * 0.75 */
+            }
+        }
+
+        /* Splash Screen Animations */
+        @@keyframes splashFadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        @@keyframes logoSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @@keyframes titleSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(22.5px); /* 30px * 0.75 */
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes subtitleSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px); /* 20px * 0.75 */
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes loadingFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(11.25px); /* 15px * 0.75 */
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes dotBounce {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        @@keyframes progressFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(7.5px); /* 10px * 0.75 */
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes progressFill {
+            from {
+                width: 0%;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        @@keyframes mainContentFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px); /* 20px * 0.75 */
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes scaleIn {
+            from {
+                transform: scale(0.5) rotateY(22.5deg); /* 30deg * 0.75 */
+                opacity: 0;
+                box-shadow: none;
+            }
+            to {
+                transform: scale(1) rotateY(0deg);
+                opacity: 1;
+                box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5); /* 8px * 0.75, 32px * 0.75 */
+            }
+        }
+
+        @@-webkit-keyframes scaleIn {
+            from {
+                -webkit-transform: scale(0.5) rotateY(22.5deg); /* 30deg * 0.75 */
+                opacity: 0;
+                box-shadow: none;
+            }
+            to {
+                -webkit-transform: scale(1) rotateY(0deg);
+                opacity: 1;
+                box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5); /* 8px * 0.75, 32px * 0.75 */
+            }
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(22.5px); } /* 30px * 0.75 */
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animation trigger classes */
+        .animate-scale {
+            animation: scaleIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; /* 0.8s * 0.75 */
+            -webkit-animation: scaleIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <i class="fas fa-headset"></i>
+            </div>
+            <h1 class="splash-title">Service Tracker</h1>
+            <p class="splash-subtitle">Loading your workspace...</p>
+            <div class="loading-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <div class="progress-line">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Logo -->
+        <img src="~/logo.png" alt="Company Logo" class="logo" />
+
+        <div class="container-fluid">
+            <!-- Left Side -->
+            <div class="left-container animate-scale">
+                <div class="form-box">
+                    <div class="toggle-buttons">
+                        <button type="button" class="toggle-btn active" onclick="showLogin()">Login</button>
+                        <button type="button" class="toggle-btn" onclick="showChangePassword()">Change Password</button>
+                    </div>
+                    <!-- Error or Success Message -->
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show mb-2.25" role="alert">
+                            @ViewBag.Error
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @if (ViewBag.Success != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show mb-2.25" role="alert">
+                            @ViewBag.Success
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    <form asp-action="Login" class="form-container active" id="login-form">
+                        <div class="mb-2.25"> <!-- 3px * 0.75 -->
+                            <label asp-for="EmployeeID" class="form-label">Employee ID</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-id-badge"></i></span>
+                                <input asp-for="EmployeeID" class="form-control" required placeholder="Enter Employee ID" />
+                            </div>
+                        </div>
+                        <div class="mb-2.25"> <!-- 3px * 0.75 -->
+                            <label asp-for="Password" class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input asp-for="Password" type="password" class="form-control" required placeholder="Enter Password" />
+                            </div>
+                        </div>
+                        <div class="text-center d-flex justify-content-center gap-3"> <!-- Increased from gap-1.5 to gap-3 (4px * 0.75) -->
+                            <button type="submit" class="btn btn-primary">Login</button>
+                            <a href="#" class="btn btn-primary" onclick="showChangePassword()">Change Password</a>
+                        </div>
+                    </form>
+
+                    <form asp-action="ChangePassword" method="post" class="form-container" id="change-password-form">
+                        <div class="mb-2.25"> <!-- 3px * 0.75 -->
+                            <label asp-for="EmployeeID" class="form-label">Employee ID</label>
+                            <input asp-for="EmployeeID" class="form-control" required placeholder="Enter Employee ID" />
+                        </div>
+                        <div class="mb-2.25"> <!-- 3px * 0.75 -->
+                            <label class="form-label">Current Password</label>
+                            <input name="CurrentPassword" type="password" class="form-control" required placeholder="Enter Current Password" />
+                        </div>
+                        <div class="mb-2.25"> <!-- 3px * 0.75 -->
+                            <label class="form-label">New Password</label>
+                            <input name="NewPassword" type="password" class="form-control" required
+                                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{6,}$"
+                                   title="Must include at least one uppercase letter, one lowercase letter, one digit, and one special character."
+                                   oninput="checkPasswordStrength(this.value)" />
+                            <div class="password-strength mt-2">
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                </div>
+                                <small class="text-muted">Strength: <span id="strength-text">Weak</span></small>
+                            </div>
+                            <!-- Display password validation error -->
+                            @if (ViewBag.Error != null)
+                            {
+                                <span class="text-danger">@ViewBag.Error</span>
+                            }
+                        </div>
+                        <div class="text-center d-flex justify-content-center gap-3"> <!-- Increased from gap-1.5 to gap-3 (4px * 0.75) -->
+                            <button type="submit" class="btn btn-primary">Change Password</button>
+                            <a href="#" class="btn btn-primary" onclick="showLogin()">Back to Login</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side -->
+            <div class="right-container animate-scale">
+                <h1>Service Tracker</h1>
+                <p>Streamline your support workflow with our modern ticket management system. Track, manage, and resolve support tickets efficiently.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Splash screen management
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hide splash screen after 3 seconds
+            setTimeout(() => {
+                const splashScreen = document.getElementById('splashScreen');
+                splashScreen.style.display = 'none';
+            }, 3000); /* 4000ms * 0.75 */
+
+            // Trigger main content animations
+            const leftContainer = document.querySelector('.left-container');
+            const rightContainer = document.querySelector('.right-container');
+            
+            setTimeout(() => {
+                leftContainer.classList.remove('animate-scale');
+                rightContainer.classList.remove('animate-scale');
+                setTimeout(() => {
+                    leftContainer.classList.add('animate-scale');
+                    rightContainer.classList.add('animate-scale');
+                }, 75); /* 100ms * 0.75 */
+            }, 2700); /* 3600ms * 0.75 */
+        });
+
+        function showLogin() {
+            document.getElementById('login-form').classList.add('active');
+            document.getElementById('change-password-form').classList.remove('active');
+            document.querySelector('.toggle-buttons .toggle-btn:nth-child(1)').classList.add('active');
+            document.querySelector('.toggle-buttons .toggle-btn:nth-child(2)').classList.remove('active');
+        }
+
+        function showChangePassword() {
+            document.getElementById('login-form').classList.remove('active');
+            document.getElementById('change-password-form').classList.add('active');
+            document.querySelector('.toggle-buttons .toggle-btn:nth-child(1)').classList.remove('active');
+            document.querySelector('.toggle-buttons .toggle-btn:nth-child(2)').classList.add('active');
+        }
+
+        function checkPasswordStrength(password) {
+            const strengthText = document.getElementById('strength-text');
+            const progressBar = document.querySelector('.progress-bar');
+            let strength = 0;
+
+            if (/[a-z]/.test(password)) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[^\da-zA-Z]/.test(password)) strength++;
+            if (password.length >= 6) strength++;
+
+            const width = (strength / 5) * 100;
+            progressBar.style.width = `${width}%`;
+
+            if (strength <= 2) {
+                progressBar.className = 'progress-bar';
+                progressBar.style.background = 'var(--danger)';
+                strengthText.textContent = 'Weak';
+            } else if (strength <= 4) {
+                progressBar.className = 'progress-bar';
+                progressBar.style.background = 'var(--warning)';
+                strengthText.textContent = 'Medium';
+            } else {
+                progressBar.className = 'progress-bar';
+                progressBar.style.background = 'var(--success)';
+                strengthText.textContent = 'Strong';
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+</body>
+</html>

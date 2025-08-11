@@ -1,0 +1,637 @@
+﻿@model HelpdeskModule.Models.ServiceTracker
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Ticket - HelpdeskModule</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --dark: #1e1e2e;
+            --darker: #161622;
+            --light: #f8f9fa;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ffc107;
+            --card-bg: rgba(30, 30, 46, 0.85);
+            --card-border: rgba(255, 255, 255, 0.15);
+            --glow: rgba(72, 149, 239, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 15px auto;
+            padding: 15px;
+            background: var(--card-bg);
+            backdrop-filter: blur(11.25px);
+            border-radius: 12px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), inset 0 0.75px 1.5px rgba(255, 255, 255, 0.1);
+            border: 0.75px solid var(--card-border);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            overflow: visible;
+        }
+
+        .container:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 9px 18px rgba(0, 0, 0, 0.7), 0 0 15px var(--glow);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent), #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .alert {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(7.5px);
+            border-radius: 6px;
+            padding: 9px;
+            margin: 11.25px 0;
+            text-align: center;
+            font-size: 0.675rem;
+            font-weight: 500;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .alert-success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 0.75px solid rgba(76, 175, 80, 0.5);
+            color: var(--light);
+        }
+
+        .alert-danger {
+            background: rgba(244, 67, 54, 0.2);
+            border: 0.75px solid rgba(244, 67, 54, 0.5);
+            color: var(--light);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 7.5px;
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: contents;
+            animation: fadeInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .form-row:nth-child(1) { animation-delay: 0.1s; }
+        .form-row:nth-child(2) { animation-delay: 0.2s; }
+        .form-row:nth-child(3) { animation-delay: 0.3s; }
+        .form-row:nth-child(4) { animation-delay: 0.4s; }
+        .form-row:nth-child(5) { animation-delay: 0.5s; }
+
+        .form-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 0.75px solid var(--card-border);
+            border-radius: 6px;
+            padding: 7.5px;
+            transition: background 0.3s ease;
+        }
+
+        .form-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-item label {
+            font-weight: 600;
+            font-size: 0.7125rem;
+            background: linear-gradient(to right, var(--accent), var(--light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: block;
+            margin-bottom: 3.75px;
+        }
+
+        .form-item .form-control, .form-item .form-select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 0.75px solid var(--card-border);
+            color: var(--light);
+            border-radius: 4.5px;
+            padding: 6px;
+            font-size: 0.675rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-item .form-control:focus, .form-item .form-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 7.5px var(--glow);
+            outline: none;
+        }
+
+        .form-item .form-control[readonly] {
+            background: rgba(255, 255, 255, 0.03);
+            cursor: not-allowed;
+        }
+
+        .form-item .text-danger {
+            font-size: 0.6375rem;
+            margin-top: 3.75px;
+            display: block;
+        }
+
+        .form-item textarea.form-control {
+            resize: vertical;
+            min-height: 45px;
+            max-height: 90px;
+        }
+
+        .form-item input[type="file"] {
+            padding: 4.5px;
+        }
+
+        .form-item input[type="checkbox"] {
+            margin-right: 6px;
+        }
+
+        .form-item .text-muted {
+            font-size: 0.675rem;
+            margin-top: 1.5px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .btn {
+            border: none;
+            padding: 7.5px 15px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 7.5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2.25px);
+            box-shadow: 0 4.5px 9px rgba(0, 0, 0, 0.5), 0 0 11.25px var(--glow);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2.25px 4.5px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 0.75px solid var(--card-border);
+            color: var(--light);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2.25px);
+            box-shadow: 0 4.5px 9px rgba(0, 0, 0, 0.5);
+        }
+
+        .fa {
+            margin-right: 6px;
+        }
+
+        .select2-container .select2-selection--single {
+            height: 27px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 0.75px solid var(--card-border);
+            border-radius: 4.5px;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            color: var(--light);
+            line-height: 22.5px; /* Adjusted from 24px */
+            padding-left: 6px;
+            font-size: 0.525rem; /* Reduced from 0.6rem */
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 27px;
+        }
+
+        .select2-dropdown {
+            background: var(--card-bg);
+            border: 0.75px solid var(--card-border);
+            color: var(--light);
+            z-index: 1050;
+            position: absolute;
+        }
+
+        .select2-results__option {
+            padding: 6px;
+            font-size: 0.6rem;
+        }
+
+        .select2-results__option--highlighted {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .select2-container {
+            z-index: 1050;
+        }
+
+        .text-muted {
+            color: rgba(255, 255, 255, 0.7) !important;
+        }
+
+        @@media (max-width: 576px) {
+            .container {
+                padding: 11.25px;
+                margin: 11.25px auto;
+            }
+
+            h2 {
+                font-size: 1.35rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-item {
+                padding: 6px;
+            }
+
+            .form-item label {
+                font-size: 0.675rem;
+            }
+
+            .form-item .form-control, .form-item .form-select {
+                font-size: 0.6375rem;
+                padding: 4.5px;
+            }
+
+            .btn {
+                padding: 6px 11.25px;
+                font-size: 0.7125rem;
+            }
+        }
+
+        @@media (max-width: 360px) {
+            .container {
+                padding: 7.5px;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+
+            .form-item label {
+                font-size: 0.6375rem;
+            }
+
+            .form-item .form-control, .form-item .form-select {
+                font-size: 0.6rem;
+                padding: 3.75px;
+            }
+
+            .btn {
+                padding: 4.5px 7.5px;
+                font-size: 0.675rem;
+                margin-right: 3.75px;
+            }
+
+            .alert {
+                font-size: 0.6375rem;
+                padding: 7.5px;
+            }
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(22.5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @@keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @@-webkit-keyframes fadeInUp {
+            from { opacity: 0; -webkit-transform: translateY(15px); }
+            to { opacity: 1; -webkit-transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Edit Ticket</h2>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <form asp-action="Edit" enctype="multipart/form-data" id="editTicketForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger text-center"></div>
+            <input type="hidden" asp-for="TicketID" />
+            <div class="form-grid">
+                <!-- Row 1: EmployeeID, EMP_NAME, PHONE -->
+                <div class="form-row">
+                    <div class="form-item">
+                        <label asp-for="EmployeeID"><i class="fa fa-id-badge me-1"></i> Employee ID</label>
+                        <input asp-for="EmployeeID" class="form-control" readonly />
+                        <span asp-validation-for="EmployeeID" class="text-danger"></span>
+                    </div>
+                    <div class="form-item">
+                        <label asp-for="EMP_NAME"><i class="fa fa-user me-1"></i> Employee Name</label>
+                        <input asp-for="EMP_NAME" class="form-control" readonly />
+                        <span asp-validation-for="EMP_NAME" class="text-danger"></span>
+                    </div>
+                    <div class="form-item">
+                        <label asp-for="PHONE"><i class="fa fa-phone me-1"></i> Phone Number</label>
+                        <input asp-for="PHONE" class="form-control" readonly />
+                        <span asp-validation-for="PHONE" class="text-danger"></span>
+                    </div>
+                </div>
+                <!-- Row 2: DEPARTMENT, BRANCH, MAILID -->
+                <div class="form-row">
+                    <div class="form-item">
+                        <label asp-for="DEPARTMENT"><i class="fa fa-building me-1"></i> Department</label>
+                        <input asp-for="DEPARTMENT" class="form-control" />
+                        <span asp-validation-for="DEPARTMENT" class="text-danger"></span>
+                    </div>
+                    <div class="form-item">
+                        <label asp-for="BRANCH"><i class="fa fa-map-marker me-1"></i> Branch</label>
+                        <input asp-for="BRANCH" class="form-control" />
+                        <span asp-validation-for="BRANCH" class="text-danger"></span>
+                    </div>
+                    <div class="form-item">
+                        <label asp-for="MAILID"><i class="fa fa-envelope me-1"></i> Email</label>
+                        <input asp-for="MAILID" class="form-control" />
+                        <span asp-validation-for="MAILID" class="text-danger"></span>
+                    </div>
+                </div>
+                <!-- Row 3: ProblemType, SubCategory -->
+                <div class="form-row">
+                    <div class="form-item">
+                        <label asp-for="ProblemType"><i class="fa fa-wrench me-1"></i> Problem Type</label>
+                        <select asp-for="ProblemType" class="form-select" id="problemTypeDropdown" required>
+                            <option value="">Select Problem Type</option>
+                            @foreach (var type in Enum.GetValues(typeof(HelpdeskModule.Models.ProblemType)))
+                            {
+                                <option value="@type">@type</option>
+                            }
+                        </select>
+                        <span asp-validation-for="ProblemType" class="text-danger"></span>
+                    </div>
+                    <div class="form-item">
+                        <label asp-for="SubCategory"><i class="fa fa-list me-1"></i> Sub-Category</label>
+                        <select asp-for="SubCategory" class="form-select" id="subCategoryDropdown" required>
+                            <option value="">Select Sub-Category</option>
+                        </select>
+                        <span asp-validation-for="SubCategory" class="text-danger"></span>
+                    </div>
+                </div>
+                <!-- Row 4: Description -->
+                <div class="form-row">
+                    <div class="form-item full-width">
+                        <label asp-for="Description"><i class="fa fa-pencil-square-o me-1"></i> Description (Optional)</label>
+                        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                </div>
+                <!-- Row 5: File -->
+                <div class="form-row">
+                    <div class="form-item full-width">
+                        <label><i class="fa fa-upload me-1"></i> Upload File (Optional)</label>
+                        <input type="file" name="file" class="form-control" />
+                        @if (Model.FileData != null && !string.IsNullOrEmpty(Model.FileName))
+                        {
+                            <p class="text-muted mt-1.5">Current file: <a asp-action="DownloadFile" asp-route-id="@Model.TicketID">@Model.FileName</a></p>
+                            <label><input type="checkbox" name="removeFile" value="true" /> Remove current file</label>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3 d-flex justify-content-center gap-2.25">
+                <button type="submit" class="btn btn-primary"><i class="fa fa-save me-2"></i> Update Ticket</button>
+                <a asp-action="Index" class="btn btn-secondary"><i class="fa fa-arrow-left me-2"></i> Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    @section Scripts {
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/additional-methods.min.js"></script>
+        <script>
+            $(document).ready(function () {
+                // Log model data for debugging
+                console.log('ProblemType: "@Model.ProblemType"');
+                console.log('SubCategory: "@Model.SubCategory"');
+
+                // Initialize Select2 for both dropdowns
+                $('#problemTypeDropdown').select2({
+                    theme: 'bootstrap-5',
+                    width: '100%',
+                    dropdownParent: $('.container')
+                });
+
+                $('#subCategoryDropdown').select2({
+                    theme: 'bootstrap-5',
+                    width: '100%',
+                    dropdownParent: $('.container')
+                });
+
+                // Populate SubCategory dropdown
+                function populateSubCategories(problemType) {
+                    var subCategoryDropdown = $('#subCategoryDropdown');
+                    subCategoryDropdown.empty();
+                    subCategoryDropdown.append('<option value="">Select Sub-Category</option>');
+
+                    var validProblemTypes = ['Hardware', 'Software', 'Network', 'Security', 'Other'];
+                    if (!problemType || !validProblemTypes.includes(problemType)) {
+                        console.warn('Invalid or empty ProblemType: "' + problemType + '". Defaulting to empty SubCategory dropdown.');
+                        subCategoryDropdown.select2({
+                            theme: 'bootstrap-5',
+                            width: '100%',
+                            dropdownParent: $('.container')
+                        });
+                        return;
+                    }
+
+                    console.log('Populating sub-categories for ProblemType: ' + problemType);
+                    if (problemType === 'Hardware') {
+                        subCategoryDropdown.append('<option value="Laptop">Laptop</option>');
+                        subCategoryDropdown.append('<option value="Printer">Printer</option>');
+                        subCategoryDropdown.append('<option value="Monitor">Monitor</option>');
+                        subCategoryDropdown.append('<option value="Keyboard">Keyboard</option>');
+                        subCategoryDropdown.append('<option value="Mouse">Mouse</option>');
+                        subCategoryDropdown.append('<option value="HardDrive">Hard Drive</option>');
+                        subCategoryDropdown.append('<option value="PowerSupply">Power Supply</option>');
+                        subCategoryDropdown.append('<option value="Motherboard">Motherboard</option>');
+                        subCategoryDropdown.append('<option value="GraphicsCard">Graphics Card</option>');
+                        subCategoryDropdown.append('<option value="Others_Hardware">Others (Hardware)</option>');
+                    } else if (problemType === 'Software') {
+                        subCategoryDropdown.append('<option value="Punching">Punching</option>');
+
+                        subCategoryDropdown.append('<option value="Windows">Windows</option>');
+                        subCategoryDropdown.append('<option value="Email">Email</option>');
+                        subCategoryDropdown.append('<option value="Application">Application</option>');
+                        subCategoryDropdown.append('<option value="OperatingSystem">Operating System</option>');
+                        subCategoryDropdown.append('<option value="Database">Database</option>');
+                        subCategoryDropdown.append('<option value="Antivirus">Antivirus</option>');
+                        subCategoryDropdown.append('<option value="Browser">Browser</option>');
+                        subCategoryDropdown.append('<option value="Drivers">Drivers</option>');
+                        subCategoryDropdown.append('<option value="Others_Software">Others (Software)</option>');
+                    } else if (problemType === 'Network') {
+                        subCategoryDropdown.append('<option value="WiFi">WiFi</option>');
+                        subCategoryDropdown.append('<option value="Router">Router</option>');
+                        subCategoryDropdown.append('<option value="Server">Server</option>');
+                        subCategoryDropdown.append('<option value="VPN">VPN</option>');
+                        subCategoryDropdown.append('<option value="Firewall">Firewall</option>');
+                        subCategoryDropdown.append('<option value="InternetConnection">Internet Connection</option>');
+                        subCategoryDropdown.append('<option value="NetworkPrinter">Network Printer</option>');
+                        subCategoryDropdown.append('<option value="NetworkStorage">Network Storage</option>');
+                        subCategoryDropdown.append('<option value="Others_Network">Others (Network)</option>');
+                    } else if (problemType === 'Security') {
+                        subCategoryDropdown.append('<option value="Malware">Malware</option>');
+                        subCategoryDropdown.append('<option value="Phishing">Phishing</option>');
+                        subCategoryDropdown.append('<option value="DataBreach">Data Breach</option>');
+                        subCategoryDropdown.append('<option value="PasswordReset">Password Reset</option>');
+                        subCategoryDropdown.append('<option value="AccessControl">Access Control</option>');
+                        subCategoryDropdown.append('<option value="Encryption">Encryption</option>');
+                        subCategoryDropdown.append('<option value="Others_Security">Others (Security)</option>');
+                    } else if (problemType === 'Other') {
+                        subCategoryDropdown.append('<option value="GeneralInquiry">General Inquiry</option>');
+                        subCategoryDropdown.append('<option value="Feedback">Feedback</option>');
+                        subCategoryDropdown.append('<option value="Training">Training</option>');
+                        subCategoryDropdown.append('<option value="Others_Other">Others (Other)</option>');
+                    }
+
+                    // Reinitialize Select2
+                    subCategoryDropdown.select2({
+                        theme: 'bootstrap-5',
+                        width: '100%',
+                        dropdownParent: $('.container')
+                    });
+
+                    // Set SubCategory value
+                    var subCategoryValue = '@Model.SubCategory';
+                    if (subCategoryValue) {
+                        subCategoryDropdown.val(subCategoryValue).trigger('change');
+                        console.log('SubCategory set to: ' + subCategoryValue);
+                    } else {
+                        console.warn('SubCategory is empty or not set.');
+                    }
+
+                    // Log visibility check
+                    console.log('SubCategory dropdown visible: ' + subCategoryDropdown.is(':visible'));
+                }
+
+                // Set initial ProblemType value and populate SubCategory
+                var problemType = '@Model.ProblemType';
+                if (problemType) {
+                    $('#problemTypeDropdown').val(problemType).trigger('change');
+                    console.log('ProblemType set to: ' + problemType);
+                } else {
+                    console.warn('ProblemType is empty or not set.');
+                }
+                populateSubCategories(problemType);
+
+                // Update SubCategory on ProblemType change
+                $('#problemTypeDropdown').on('change', function () {
+                    var selectedProblemType = $(this).val();
+                    console.log('ProblemType changed to: ' + selectedProblemType);
+                    populateSubCategories(selectedProblemType);
+                });
+
+                // Log when dropdowns are opened
+                $('#problemTypeDropdown').on('select2:open', function () {
+                    console.log('ProblemType dropdown opened');
+                });
+                $('#subCategoryDropdown').on('select2:open', function () {
+                    console.log('SubCategory dropdown opened');
+                });
+
+                // jQuery Validation
+                $("#editTicketForm").validate({
+                    rules: {
+                        EmployeeID: { required: true, regex: /^\d{6}$/ },
+                        EMP_NAME: { required: true },
+                        PHONE: { required: true, maxlength: 15 },
+                        ProblemType: { required: true },
+                        SubCategory: { required: true }
+                    },
+                    messages: {
+                        EmployeeID: {
+                            required: "Employee ID is required.",
+                            regex: "Employee ID must be exactly 6 digits."
+                        },
+                        EMP_NAME: "Employee Name is required.",
+                        PHONE: {
+                            required: "Phone Number is required.",
+                            maxlength: "Phone Number cannot exceed 15 characters."
+                        },
+                        ProblemType: "Problem Type is required.",
+                        SubCategory: "Sub-Category is required."
+                    },
+                    errorElement: "span",
+                    errorClass: "text-danger",
+                    highlight: function (element) {
+                        $(element).addClass("is-invalid");
+                    },
+                    unhighlight: function (element) {
+                        $(element).removeClass("is-invalid");
+                    }
+                });
+            });
+        </script>
+    }
+</body>
+</html>

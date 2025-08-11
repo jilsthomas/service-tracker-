@@ -1,0 +1,461 @@
+﻿@model HelpdeskModule.Models.ServiceTracker
+@{
+    ViewData["Title"] = "Update Ticket Status";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var statusChanged = TempData["StatusChanged"]?.ToString();
+    var currentStatus = ViewBag.CurrentStatus?.ToString() ?? "Pending";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Update Ticket Status</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --dark: #1e1e2e;
+            --darker: #161622;
+            --light: #f8f9fa;
+            --success: #43e97b;
+            --orange: #ffc107;
+            --hold: #ff9800;
+            --danger: #f44336;
+            --card-bg: rgba(30, 30, 46, 0.7);
+        }
+        html, body { height: 100%; margin: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11.25px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+        }
+        .container {
+            max-width: 450px;
+            width: 100%;
+            padding: 18.75px;
+            z-index: 10;
+            position: relative;
+        }
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(9px);
+            border-radius: 15px;
+            box-shadow: 0 18.75px 37.5px -9px rgba(0,0,0,0.5);
+            border: 0.75px solid rgba(255,255,255,0.1);
+            padding: 18.75px;
+            animation: fadeIn 0.6s ease-out;
+        }
+        .form-header {
+            margin-bottom: 18.75px;
+            text-align: center;
+        }
+        .form-header h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #4895ef, #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 6px;
+        }
+        .alert {
+            padding: 9px 13.5px;
+            border-radius: 7.5px;
+            margin-bottom: 15px;
+            font-size: 0.675rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--light);
+            word-break: break-word;
+        }
+        .alert-danger {
+            background: rgba(244,155,154,0.15);
+            border: 0.75px solid var(--danger);
+            color: #ff8a80;
+        }
+        .alert-success {
+            background: rgba(76,175,80,0.15);
+            border: 0.75px solid var(--success);
+            color: #a5d6a7;
+        }
+        .form-group { margin-bottom: 11.25px; }
+        .form-control, .form-select {
+            width: 100%;
+            padding: 7.5px 9px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.08);
+            border: 0.75px solid rgba(255,255,255,0.1);
+            color: var(--light);
+            font-size: 0.675rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: #4895ef;
+            box-shadow: 0 0 0 2.25px rgba(67, 97, 238, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--light);
+        }
+        .form-control::placeholder { color: rgba(255, 255, 255, 0.4); }
+        .btn {
+            padding: 7.5px 13.5px;
+            border-radius: 6px;
+            font-size: 0.675rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4.5px;
+            border: none;
+            color: var(--light);
+        }
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        .btn-primary:hover {
+            transform: translateY(-1.5px);
+            box-shadow: 0 3px 7.5px rgba(67, 97, 238, 0.3);
+        }
+        .btn-secondary {
+            background: rgba(108, 117, 125, 0.2);
+            border: 0.75px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-secondary:hover {
+            background: rgba(108, 117, 125, 0.4);
+            transform: translateY(-1.5px);
+        }
+        .form-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            margin-bottom: 4.5px;
+            font-size: 0.675rem;
+        }
+        .resolved-animation {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            height: 80px;
+            text-align: center;
+            user-select: none;
+        }
+        .resolved-animation.active {
+            display: flex;
+        }
+        .resolved-icon {
+            font-size: 2.8rem;
+            color: var(--success);
+            animation: scaleIn 0.6s ease-out, glow 1.4s ease-in-out infinite alternate;
+            margin-bottom: 8px;
+        }
+        .resolved-message {
+            font-size: 1rem;
+            color: var(--light);
+            opacity: 0.8;
+        }
+        /* ENHANCED PROFESSIONAL SEGMENTED CONTROL */
+        .status-toggle-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.05);
+            padding: 7.5px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .status-btn {
+            flex: 1;
+            padding: 9px 12px;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,0.8);
+            border-radius: 24px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            position: relative;
+        }
+        .status-btn[data-value="Pending"] { color: var(--orange); }
+        .status-btn[data-value="Hold"] { color: var(--hold); }
+        .status-btn[data-value="Resolved"] { color: var(--success); }
+        .status-btn:hover, .status-btn:focus-visible {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+        .status-btn.active {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(67,97,238,0.3);
+        }
+        .status-btn .fa-clock,
+        .status-btn .fa-pause-circle,
+        .status-btn .fa-check-circle {
+            font-size: 1.1rem;
+        }
+        .status-btn.active:after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: var(--success);
+            border-radius: 2px;
+            animation: selectBarShow 0.3s ease-in-out;
+        }
+        .current-status-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .current-status-label .status-icon {
+            font-size: 1.2rem;
+        }
+        @@media (max-width: 576px) {
+            .container { padding: 11.25px; }
+            .form-header h1 { font-size: 1.19rem; }
+            .resolved-icon { font-size: 2.2rem; }
+            .resolved-message { font-size: 0.9rem; }
+            .status-btn { font-size: 0.75rem; padding: 7.5px 6px; }
+        }
+        @@media (max-width: 360px) {
+            .form-header h1 { font-size: 1.04rem; }
+            .form-control { font-size: 0.6375rem; padding: 6px 7.5px; }
+            .btn { font-size: 0.6rem; padding: 6px 9px; }
+            .status-btn { font-size: 0.65rem; padding: 6px 4.5px; }
+        }
+        @@keyframes scaleIn {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @@keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px var(--success), 0 0 22px var(--success); }
+            50% { text-shadow: 0 0 18px #fff, 0 0 36px var(--success); }
+        }
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @@keyframes selectBarShow {
+            from { width: 0%; opacity: 0; }
+            to { width: 80%; opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div id="resolvedAnimation" class="resolved-animation" aria-live="polite" aria-atomic="true">
+                <i class="fas fa-check-circle resolved-icon" aria-hidden="true"></i>
+                <span class="resolved-message">Ticket ID @ViewBag.TicketId Resolved!</span>
+            </div>
+            <div class="form-header">
+                <h1>Update Ticket Status</h1>
+                <p>Modify the status for Ticket ID: @ViewBag.TicketId</p>
+            </div>
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success" role="alert">
+                    <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger" role="alert">
+                    <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+                </div>
+            }
+            <!-- CURRENT STATUS -->
+            <div class="current-status-label">
+                @{
+                    string cs = currentStatus;
+                    string csIcon = cs == "Resolved" ? "fa-check-circle"
+                                    : cs == "Hold" ? "fa-pause-circle"
+                                    : "fa-clock";
+                    string csText = cs == "Resolved" ? "Resolved"
+                                    : cs == "Hold" ? "On Hold"
+                                    : "Pending";
+                    string csColor = cs == "Resolved" ? "#43e97b"
+                                    : cs == "Hold" ? "#ff9800"
+                                    : "#ffc107";
+                }
+                <i class="fas @csIcon status-icon" style="color:@csColor"></i>
+                Current status: <span style="color:@csColor; font-weight:600;">@csText</span>
+            </div>
+            <!-- Segmented control for status selection -->
+            <form id="statusForm" asp-action="UpdateStatus" method="post" novalidate>
+                <input type="hidden" name="ticketId" value="@ViewBag.TicketId" />
+                @Html.AntiForgeryToken()
+                <div class="form-group">
+                    <label class="form-label" for="statusToggleGroup">Status</label>
+                    <div class="status-toggle-group" id="statusToggleGroup" role="group" aria-label="Ticket status selection">
+                        <button type="button" class="status-btn" data-value="Pending">
+                            <i class="fas fa-clock"></i> Pending
+                        </button>
+                        <button type="button" class="status-btn" data-value="Hold">
+                            <i class="fas fa-pause-circle"></i> On Hold
+                        </button>
+                        <button type="button" class="status-btn" data-value="Resolved">
+                            <i class="fas fa-check-circle"></i> Resolved
+                        </button>
+                        <input type="hidden" name="status" id="status" value="@currentStatus" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="resolutionComment" class="form-label">Comment (Optional)</label>
+                    <textarea id="resolutionComment" name="resolutionComment" class="form-control" rows="3" placeholder="Add any additional comments or resolution details..."></textarea>
+                </div>
+                <div class="d-flex justify-content-end gap-3 mt-3">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary" id="saveStatusBtn">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Canvas container for confetti -->
+    <canvas id="confettiCanvas" style="position: fixed; pointer-events:none; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 9999;"></canvas>
+
+    @section Scripts {
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+        <script>
+            // Confetti resize
+            function resizeConfettiCanvas() {
+                var canvas = document.getElementById('confettiCanvas');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeConfettiCanvas);
+            $(resizeConfettiCanvas);
+            // Confetti burst
+            function launchConfetti() {
+                const particleCount = 34;
+                const colors = ['#43e97b', '#4895ef', '#ffc107', '#f44336', '#43e97b', '#ffca3a'];
+                confetti({
+                    particleCount: particleCount / 2,
+                    angle: 60,
+                    spread: 48,
+                    origin: { x: 0, y: 1 },
+                    colors: colors,
+                    scalar: 1,
+                    ticks: 110,
+                    gravity: 0.44,
+                    drift: 0.15
+                });
+                confetti({
+                    particleCount: particleCount / 2,
+                    angle: 120,
+                    spread: 48,
+                    origin: { x: 1, y: 1 },
+                    colors: colors,
+                    scalar: 1,
+                    ticks: 110,
+                    gravity: 0.44,
+                    drift: -0.15
+                });
+            }
+            // Segmented control UI
+            $(function () {
+                // Highlight current selection
+                let currentStatus = $('#status').val();
+                $('#statusToggleGroup .status-btn').each(function () {
+                    if ($(this).data('value') === currentStatus) {
+                        $(this).addClass('active');
+                    }
+                });
+                // Click: switch active, update hidden value
+                $('#statusToggleGroup .status-btn').on('click', function () {
+                    $('#statusToggleGroup .status-btn').removeClass('active');
+                    $(this).addClass('active');
+                    let newVal = $(this).data('value');
+                    $('#status').val(newVal);
+                });
+                // Fade alerts
+                $('.alert-danger, .alert-success').delay(1650).fadeOut(450);
+                // Celebration logic
+                $('#saveStatusBtn').on('click', function (e) {
+                    var selectedStatus = $('#status').val();
+                    if (selectedStatus === 'Resolved') {
+                        $('#resolvedAnimation').addClass('active');
+                        launchConfetti();
+                        setTimeout(function () {
+                            $('#resolvedAnimation').fadeOut(300);
+                        }, 1237.5);
+                    }
+                });
+                // Ajax submit logic
+                $('#statusForm').on('submit', function (e) {
+                    e.preventDefault();
+                    const selectedStatus = $('#status').val();
+                    const comment = $('#resolutionComment').val();
+                    const ticketId = $('input[name="ticketId"]').val();
+                    const tokenVal = $('input[name="__RequestVerificationToken"]').val();
+                    $.ajax({
+                        url: '@Url.Action("UpdateStatus", "ServiceTrackers")',
+                        type: 'POST',
+                        data: {
+                            ticketId: ticketId,
+                            status: selectedStatus,
+                            resolutionComment: comment,
+                            __RequestVerificationToken: tokenVal
+                        },
+                        success: function (response) {
+                            if (selectedStatus === 'Resolved') {
+                                setTimeout(function () {
+                                    window.location.href = '@Url.Action("Index", "ServiceTrackers")';
+                                }, 1350);
+                            } else {
+                                window.location.href = '@Url.Action("Index", "ServiceTrackers")';
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            $('.alert-danger').remove();
+                            var errorHtml = `<div class="alert alert-danger" role="alert"><i class="fas fa-exclamation-circle"></i> Error updating status: ${(xhr.responseText || error)}</div>`;
+                            $('.card').prepend(errorHtml);
+                            $('.alert-danger').delay(2250).fadeOut(525);
+                        }
+                    });
+                });
+            });
+        </script>
+    }
+</body>
+</html>

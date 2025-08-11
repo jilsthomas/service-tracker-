@@ -1,0 +1,23 @@
+﻿@model List<HelpdeskModule.Models.EmployeeRegistration>
+
+<h2>Employees List</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Password</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var employee in Model)
+        {
+            <tr>
+                <td>@employee.EmployeeID</td>
+                <td>@employee.Name</td>
+                <td>@employee.Password</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,874 @@
+﻿@{
+    ViewBag.Title = "Support Dashboard";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #8b5cf6;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --surface: rgba(255, 255, 255, 0.05);
+            --surface-hover: rgba(255, 255, 255, 0.1);
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 3px 4.5px -0.75px rgb(0 0 0 / 0.1), 0 1.5px 3px -1.5px rgb(0 0 0 / 0.1); /* 4px * 0.75, 6px * 0.75, -1px * 0.75, 2px * 0.75, 4px * 0.75, -2px * 0.75 */
+            --shadow-lg: 0 7.5px 11.25px -2.25px rgb(0 0 0 / 0.1), 0 3px 4.5px -3px rgb(0 0 0 / 0.1); /* 10px * 0.75, 15px * 0.75, -3px * 0.75, 4px * 0.75, 6px * 0.75, -4px * 0.75 */
+            --blur: blur(12px); /* 16px * 0.75 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 50%, #1e1b4b 100%);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 1.5rem; /* 2rem * 0.75 */
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            animation: bgFloat 20s ease-in-out infinite;
+        }
+
+        @@keyframes bgFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(1deg); } /* -20px * 0.75 */
+        }
+
+        .dashboard-container {
+            max-width: 1050px; /* 1400px * 0.75 */
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2.25rem; /* 3rem * 0.75 */
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 225px; /* 300px * 0.75 */
+            height: 225px; /* 300px * 0.75 */
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @@keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+        }
+
+        .header h1 {
+            font-size: 2.625rem; /* 3.5rem * 0.75 */
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #10b981 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem; /* 1rem * 0.75 */
+            letter-spacing: -0.015em; /* -0.02em * 0.75 */
+            animation: slideDown 1s ease-out;
+        }
+
+        .header p {
+            font-size: 0.9rem; /* 1.2rem * 0.75 */
+            color: var(--gray-400);
+            font-weight: 400;
+            animation: slideUp 1s ease-out 0.3s both;
+        }
+
+        @@keyframes slideDown {
+            from { opacity: 0; transform: translateY(-22.5px); } /* -30px * 0.75 */
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @@keyframes slideUp {
+            from { opacity: 0; transform: translateY(22.5px); } /* 30px * 0.75 */
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); /* 280px * 0.75 */
+            gap: 1.5rem; /* 2rem * 0.75 */
+            margin-bottom: 2.25rem; /* 3rem * 0.75 */
+        }
+
+        .stat-card {
+            background: var(--surface);
+            backdrop-filter: var(--blur);
+            border: 0.75px solid var(--border); /* 1px * 0.75 */
+            border-radius: 1.125rem; /* 1.5rem * 0.75 */
+            padding: 1.5rem; /* 2rem * 0.75 */
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @@keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); } /* 40px * 0.75 */
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px; /* 4px * 0.75 */
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px) scale(1.02); /* -8px * 0.75 */
+            background: var(--surface-hover);
+            box-shadow: 0 18.75px 37.5px -9px rgba(0, 0, 0, 0.25), 0 0 22.5px rgba(99, 102, 241, 0.1); /* 25px * 0.75, 50px * 0.75, -12px * 0.75, 30px * 0.75 */
+        }
+
+        .stat-card .icon {
+            width: 45px; /* 60px * 0.75 */
+            height: 45px; /* 60px * 0.75 */
+            border-radius: 0.75rem; /* 1rem * 0.75 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem; /* 1.5rem * 0.75 */
+            margin-bottom: 1.125rem; /* 1.5rem * 0.75 */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card .icon::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: inherit;
+            border-radius: inherit;
+            opacity: 0.1;
+        }
+
+        .stat-card:nth-child(1) .icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+
+        .stat-card:nth-child(2) .icon {
+            background: linear-gradient(135deg, var(--secondary), #059669);
+            color: white;
+        }
+
+        .stat-card:nth-child(3) .icon {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            color: white;
+        }
+
+        .stat-card:nth-child(4) .icon {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: white;
+        }
+
+        .stat-card h3 {
+            font-size: 0.65625rem; /* 0.875rem * 0.75 */
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.075em; /* 0.1em * 0.75 */
+            margin-bottom: 0.375rem; /* 0.5rem * 0.75 */
+        }
+
+        .stat-card .value {
+            font-size: 1.875rem; /* 2.5rem * 0.75 */
+            font-weight: 700;
+            color: var(--light);
+            line-height: 1;
+            margin-bottom: 0.75rem; /* 1rem * 0.75 */
+        }
+
+        .stat-card .trend {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem; /* 0.5rem * 0.75 */
+            font-size: 0.65625rem; /* 0.875rem * 0.75 */
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(375px, 1fr)); /* 500px * 0.75 */
+            gap: 1.5rem; /* 2rem * 0.75 */
+            margin-bottom: 1.5rem; /* 2rem * 0.75 */
+        }
+
+        .chart-card {
+            background: var(--surface);
+            backdrop-filter: var(--blur);
+            border: 0.75px solid var(--border); /* 1px * 0.75 */
+            border-radius: 1.125rem; /* 1.5rem * 0.75 */
+            padding: 1.5rem; /* 2rem * 0.75 */
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .chart-card:hover {
+            transform: translateY(-3px); /* -4px * 0.75 */
+            box-shadow: 0 15px 30px -9px rgba(0, 0, 0, 0.2), 0 0 15px rgba(99, 102, 241, 0.05); /* 20px * 0.75, 40px * 0.75, -12px * 0.75, 20px * 0.75 */
+        }
+
+        .chart-card h3 {
+            font-size: 0.9375rem; /* 1.25rem * 0.75 */
+            font-weight: 600;
+            color: var(--light);
+            margin-bottom: 1.125rem; /* 1.5rem * 0.75 */
+            display: flex;
+            align-items: center;
+            gap: 0.5625rem; /* 0.75rem * 0.75 */
+        }
+
+        .chart-card h3::before {
+            content: '';
+            width: 6px; /* 8px * 0.75 */
+            height: 6px; /* 8px * 0.75 */
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            animation: dot-pulse 2s ease-in-out infinite;
+        }
+
+        @@keyframes dot-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        .chart-container {
+            height: 240px; /* 320px * 0.75 */
+            position: relative;
+            border-radius: 0.75rem; /* 1rem * 0.75 */
+            overflow: visible;
+        }
+
+        .chart-container canvas {
+            box-shadow: 0 3px 9px rgba(0, 0, 0, 0.15); /* 4px * 0.75, 12px * 0.75 */
+        }
+
+        .pie-indicator {
+            position: absolute;
+            background: var(--surface);
+            border-radius: 0.5625rem; /* 0.75rem * 0.75 */
+            padding: 0.375rem 0.75rem; /* 0.5rem * 0.75, 1rem * 0.75 */
+            display: flex;
+            align-items: center;
+            box-shadow: 0 1.5px 4.5px rgba(0, 0, 0, 0.15); /* 2px * 0.75, 6px * 0.75 */
+            border: 0.75px solid var(--border); /* 1px * 0.75 */
+            font-weight: 500;
+            color: var(--light);
+            font-size: 0.675rem; /* 0.9rem * 0.75 */
+            z-index: 10;
+            min-width: 90px; /* 120px * 0.75 */
+            pointer-events: none;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .pie-indicator-resolved { border-left: 3px solid var(--secondary); } /* 4px * 0.75 */
+        .pie-indicator-hold { border-left: 3px solid var(--warning); } /* 4px * 0.75 */
+        .pie-indicator-pending { border-left: 3px solid var(--primary); } /* 4px * 0.75 */
+
+        .pie-indicator-icon {
+            font-size: 0.825rem; /* 1.1rem * 0.75 */
+            margin-right: 0.375rem; /* 0.5rem * 0.75 */
+            opacity: 0.9;
+        }
+
+        .pie-indicator-value {
+            color: var(--primary-light);
+            font-weight: 600;
+            margin-left: auto;
+            font-size: 0.7125rem; /* 0.95rem * 0.75 */
+        }
+
+        .pie-indicator-label {
+            font-weight: 500;
+            color: var(--light);
+        }
+
+        @@media (max-width: 768px) { /* 1024px * 0.75 */
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+            .chart-container {
+                height: 225px; /* 300px * 0.75 */
+            }
+        }
+
+        @@media (max-width: 576px) { /* 768px * 0.75 */
+            body {
+                padding: 0.75rem; /* 1rem * 0.75 */
+            }
+            .header h1 {
+                font-size: 1.875rem; /* 2.5rem * 0.75 */
+            }
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(187.5px, 1fr)); /* 250px * 0.75 */
+                gap: 0.75rem; /* 1rem * 0.75 */
+            }
+            .stat-card {
+                padding: 1.125rem; /* 1.5rem * 0.75 */
+            }
+            .chart-card {
+                padding: 1.125rem; /* 1.5rem * 0.75 */
+            }
+            .chart-container {
+                height: 195px; /* 260px * 0.75 */
+            }
+        }
+
+        @@media (max-width: 487.5px) { /* 650px * 0.75 */
+            .chart-container {
+                height: 165px; /* 220px * 0.75 */
+            }
+            .pie-indicator {
+                font-size: 0.6rem; /* 0.8rem * 0.75 */
+                min-width: 75px; /* 100px * 0.75 */
+                padding: 0.3rem 0.6rem; /* 0.4rem * 0.75, 0.8rem * 0.75 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Dashboard</h1>
+            <p>Real-time insights and analytics for your support operations</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <h3>Total Tickets</h3>
+                <div class="value" id="totalTickets">@ViewBag.TotalTickets</div>
+                <div class="trend">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Trend data not available</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Resolved</h3>
+                <div class="value" id="resolvedTickets">@ViewBag.ResolvedTickets</div>
+                <div class="trend">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Trend data not available</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">
+                    <i class="fas fa-pause-circle"></i>
+                </div>
+                <h3>On Hold</h3>
+                <div class="value" id="onHoldTickets">@ViewBag.OnHoldTickets</div>
+                <div class="trend">
+                    <i class="fas fa-arrow-down"></i>
+                    <span>Trend data not available</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Pending</h3>
+                <div class="value" id="pendingTickets">@ViewBag.PendingTickets</div>
+                <div class="trend">
+                    <i class="fas fa-arrow-down"></i>
+                    <span>Trend data not available</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="chart-grid">
+            <div class="chart-card" style="overflow:visible;">
+                <h3>
+                    <i class="fas fa-chart-pie"></i>
+                    Tickets by Status
+                </h3>
+                <div class="chart-container" style="overflow:visible; position:relative;">
+                    <canvas id="statusChart"></canvas>
+                    <div id="pie-indicator-resolved" class="pie-indicator pie-indicator-resolved" style="display:none;">
+                        <span class="pie-indicator-icon"><i class="fas fa-check-circle"></i></span>
+                        <span class="pie-indicator-label">Resolved</span>
+                        <span class="pie-indicator-value" id="ind-value-resolved"></span>
+                    </div>
+                    <div id="pie-indicator-hold" class="pie-indicator pie-indicator-hold" style="display:none;">
+                        <span class="pie-indicator-icon"><i class="fas fa-pause-circle"></i></span>
+                        <span class="pie-indicator-label">On Hold</span>
+                        <span class="pie-indicator-value" id="ind-value-hold"></span>
+                    </div>
+                    <div id="pie-indicator-pending" class="pie-indicator pie-indicator-pending" style="display:none;">
+                        <span class="pie-indicator-icon"><i class="fas fa-clock"></i></span>
+                        <span class="pie-indicator-label">Pending</span>
+                        <span class="pie-indicator-value" id="ind-value-pending"></span>
+                    </div>
+                    <canvas id="pieLinesCanvas" style="pointer-events:none; position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>
+                    <i class="fas fa-chart-line"></i>
+                    Tickets Timeline
+                </h3>
+                <div class="chart-container">
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+        <script>
+            // Smooth number animation
+            function animateNumber(element, start, end, duration) {
+                const startTime = performance.now();
+                const difference = end - start;
+
+                function updateNumber(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easedProgress = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.floor(start + (difference * easedProgress));
+                    element.textContent = current.toLocaleString();
+                    if (progress < 1) {
+                        requestAnimationFrame(updateNumber);
+                    }
+                }
+                requestAnimationFrame(updateNumber);
+            }
+
+            window.addEventListener('load', () => {
+                const totalTickets = @ViewBag.TotalTickets || 0;
+                const resolvedTickets = @ViewBag.ResolvedTickets || 0;
+                const onHoldTickets = @ViewBag.OnHoldTickets || 0;
+                const pendingTickets = @ViewBag.PendingTickets || 0;
+
+                animateNumber(document.getElementById('totalTickets'), 0, totalTickets, 2000);
+                animateNumber(document.getElementById('resolvedTickets'), 0, resolvedTickets, 2200);
+                animateNumber(document.getElementById('onHoldTickets'), 0, onHoldTickets, 1800);
+                animateNumber(document.getElementById('pendingTickets'), 0, pendingTickets, 1600);
+            });
+
+            // Chart.js global config
+            Chart.defaults.font.family = 'Inter';
+            Chart.defaults.color = 'rgba(248, 250, 252, 0.8)';
+            Chart.defaults.backgroundColor = 'rgba(99, 102, 241, 0.1)';
+            Chart.defaults.font.size = 9; /* 12 * 0.75 */
+
+            // Modern Pie Chart for Status with Custom Line Indication
+            const statusCtx = document.getElementById('statusChart').getContext('2d');
+            const statusLabels = ['Resolved', 'On Hold', 'Pending'];
+            const statusData = [@ViewBag.ResolvedTickets, @ViewBag.OnHoldTickets, @ViewBag.PendingTickets];
+            const totalStatus = statusData.reduce((a, b) => a + b, 0);
+
+            // Gradient backgrounds for modern look
+            const statusColors = [
+                statusCtx.createLinearGradient(0, 0, 0, 240), /* 320 * 0.75 */
+                statusCtx.createLinearGradient(0, 0, 0, 240), /* 320 * 0.75 */
+                statusCtx.createLinearGradient(0, 0, 0, 240) /* 320 * 0.75 */
+            ];
+            statusColors[0].addColorStop(0, 'rgba(16, 185, 129, 0.9)');
+            statusColors[0].addColorStop(1, 'rgba(5, 150, 105, 0.9)');
+            statusColors[1].addColorStop(0, 'rgba(245, 158, 11, 0.9)');
+            statusColors[1].addColorStop(1, 'rgba(217, 119, 6, 0.9)');
+            statusColors[2].addColorStop(0, 'rgba(99, 102, 241, 0.9)');
+            statusColors[2].addColorStop(1, 'rgba(79, 70, 229, 0.9)');
+
+            // Show data values in indicator boxes only if count is non-zero
+            if (statusData[0] > 0) {
+                document.getElementById("ind-value-resolved").textContent = `${statusData[0]} (${Math.round((statusData[0]/totalStatus)*100)||0}%)`;
+                document.getElementById("pie-indicator-resolved").style.display = 'flex';
+            }
+            if (statusData[1] > 0) {
+                document.getElementById("ind-value-hold").textContent = `${statusData[1]} (${Math.round((statusData[1]/totalStatus)*100)||0}%)`;
+                document.getElementById("pie-indicator-hold").style.display = 'flex';
+            }
+            if (statusData[2] > 0) {
+                document.getElementById("ind-value-pending").textContent = `${statusData[2]} (${Math.round((statusData[2]/totalStatus)*100)||0}%)`;
+                document.getElementById("pie-indicator-pending").style.display = 'flex';
+            }
+
+            const statusChart = new Chart(statusCtx, {
+                type: 'pie',
+                data: {
+                    labels: statusLabels,
+                    datasets: [{
+                        data: statusData,
+                        backgroundColor: statusColors,
+                        borderColor: 'rgba(255, 255, 255, 0.2)',
+                        borderWidth: 0.75, /* 1 * 0.75 */
+                        hoverOffset: 12, /* 16 * 0.75 */
+                        borderRadius: 4.5 /* 6 * 0.75 */
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    layout: { padding: 22.5 }, /* 30 * 0.75 */
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            borderColor: 'rgba(99, 102, 241, 0.2)',
+                            borderWidth: 0.75, /* 1 * 0.75 */
+                            cornerRadius: 6, /* 8 * 0.75 */
+                            padding: 9, /* 12 * 0.75 */
+                            titleFont: { size: 10.5, weight: '600' }, /* 14 * 0.75 */
+                            bodyFont: { size: 9 }, /* 12 * 0.75 */
+                            callbacks: {
+                                label: function(context) {
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const val = context.parsed;
+                                    const pct = total ? ((val / total) * 100).toFixed(1) : 0;
+                                    return `${context.label}: ${val} (${pct}%)`;
+                                }
+                            }
+                        },
+                        datalabels: {
+                            color: '#fff',
+                            align: 'center',
+                            font: { weight: '600', size: 9 }, /* 12 * 0.75 */
+                            formatter: (val, ctx) => {
+                                const sum = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                let percentage = sum ? (val / sum) * 100 : 0;
+                                return percentage > 5 ? percentage.toFixed(0) + '%' : '';
+                            },
+                            textShadowColor: 'rgba(0, 0, 0, 0.5)',
+                            textShadowBlur: 3 /* 4 * 0.75 */
+                        }
+                    },
+                    animation: {
+                        duration: 1200,
+                        easing: 'easeOutQuart'
+                    }
+                },
+                plugins: [ChartDataLabels]
+            });
+
+            // Custom Line Indication Drawing
+            function getPieSliceMid(statusChart, sliceIdx) {
+                const dataset = statusChart.getDatasetMeta(0);
+                const arc = dataset.data[sliceIdx];
+                if (!arc || statusData[sliceIdx] === 0) return { x: 0, y: 0, angle: 0, valid: false };
+                const model = arc.getProps(['startAngle', 'endAngle', 'x', 'y', 'outerRadius'], true);
+                const midAngle = (model.startAngle + model.endAngle) / 2;
+                const r = model.outerRadius; // Start at the outer edge
+                return {
+                    x: model.x + Math.cos(midAngle) * r,
+                    y: model.y + Math.sin(midAngle) * r,
+                    midAngle,
+                    centerX: model.x,
+                    centerY: model.y,
+                    outerRadius: model.outerRadius,
+                    valid: true
+                };
+            }
+
+            function positionIndicator(id, pos, direction) {
+                const box = document.getElementById(id);
+                if (!box) return;
+                let left = pos.x, top = pos.y;
+                switch (direction) {
+                    case 'top':
+                        left -= 45; /* 60 * 0.75 */
+                        top -= 22.5; /* 30 * 0.75 */
+                        break;
+                    case 'bottom':
+                        left -= 45; /* 60 * 0.75 */
+                        top += 22.5; /* 30 * 0.75 */
+                        break;
+                    case 'right':
+                        left += 22.5; /* 30 * 0.75 */
+                        top -= 22.5; /* 30 * 0.75 */
+                        break;
+                }
+                box.style.left = `${left}px`;
+                box.style.top = `${top}px`;
+                box.style.transform = 'translateY(-50%)';
+                box.style.opacity = '1';
+            }
+
+            function drawPieLines(statusChart) {
+                const canvas = document.getElementById('pieLinesCanvas');
+                const dpr = window.devicePixelRatio || 1;
+                const pieRect = statusChart.canvas.getBoundingClientRect();
+                canvas.width = pieRect.width * dpr;
+                canvas.height = pieRect.height * dpr;
+                canvas.style.width = pieRect.width + 'px';
+                canvas.style.height = pieRect.height + 'px';
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.lineWidth = 1.5; /* 2 * 0.75 */
+                ctx.lineCap = 'round';
+
+                const positions = [];
+                const minSeparation = 30; /* 40 * 0.75 */ // Minimum distance between boxes to prevent overlap
+
+                // Resolved - top
+                let resolved = getPieSliceMid(statusChart, 0);
+                if (resolved.valid) {
+                    let x0 = resolved.x, y0 = resolved.y;
+                    let x1 = x0, y1 = y0 - 90; /* 120 * 0.75 */ // Extend further outside
+                    let boxY = y1 - 22.5; /* 30 * 0.75 */
+                    // Adjust to avoid overlap
+                    positions.forEach(pos => {
+                        if (Math.abs(boxY - pos.y) < minSeparation) {
+                            boxY = pos.y - minSeparation;
+                            y1 = boxY + 22.5; /* 30 * 0.75 */
+                        }
+                    });
+                    ctx.strokeStyle = 'rgba(16, 185, 129, 0.7)';
+                    ctx.beginPath();
+                    ctx.moveTo(x0, y0);
+                    ctx.lineTo(x1, y1);
+                    ctx.lineTo(x1 - 45, y1); /* 60 * 0.75 */
+                    ctx.stroke();
+                    positionIndicator('pie-indicator-resolved', { x: x1 - 45, y: y1 }, 'top'); /* 60 * 0.75 */
+                    positions.push({ x: x1 - 45, y: boxY }); /* 60 * 0.75 */
+                }
+
+                // On Hold - bottom
+                let hold = getPieSliceMid(statusChart, 1);
+                if (hold.valid) {
+                    let x0 = hold.x, y0 = hold.y;
+                    let x1 = x0, y1 = y0 + 75; /* 100 * 0.75 */ // Extend outside
+                    let boxY = y1 + 22.5; /* 30 * 0.75 */
+                    positions.forEach(pos => {
+                        if (Math.abs(boxY - pos.y) < minSeparation) {
+                            boxY = pos.y + minSeparation;
+                            y1 = boxY - 22.5; /* 30 * 0.75 */
+                        }
+                    });
+                    ctx.strokeStyle = 'rgba(245, 158, 11, 0.7)';
+                    ctx.beginPath();
+                    ctx.moveTo(x0, y0);
+                    ctx.lineTo(x1, y1);
+                    ctx.lineTo(x1 - 22.5, y1); /* 30 * 0.75 */
+                    ctx.stroke();
+                    positionIndicator('pie-indicator-hold', { x: x1 - 22.5, y: y1 }, 'bottom'); /* 30 * 0.75 */
+                    positions.push({ x: x1 - 22.5, y: boxY }); /* 30 * 0.75 */
+                }
+
+                // Pending - right
+                let pending = getPieSliceMid(statusChart, 2);
+                if (pending.valid) {
+                    let x0 = pending.x, y0 = pending.y;
+                    let x1 = x0 + 75, y1 = y0; /* 100 * 0.75 */ // Extend outside
+                    let boxY = y1 - 22.5; /* 30 * 0.75 */
+                    positions.forEach(pos => {
+                        if (Math.abs(boxY - pos.y) < minSeparation) {
+                            boxY = pos.y - minSeparation;
+                            y1 = boxY + 22.5; /* 30 * 0.75 */
+                        }
+                    });
+                    ctx.strokeStyle = 'rgba(99, 102, 241, 0.7)';
+                    ctx.beginPath();
+                    ctx.moveTo(x0, y0);
+                    ctx.lineTo(x1, y1);
+                    ctx.lineTo(x1 + 45, y1); /* 60 * 0.75 */
+                    ctx.stroke();
+                    positionIndicator('pie-indicator-pending', { x: x1 + 45, y: y1 }, 'right'); /* 60 * 0.75 */
+                    positions.push({ x: x1 + 45, y: boxY }); /* 60 * 0.75 */
+                }
+            }
+
+            statusChart.options.animation.onComplete = () => { drawPieLines(statusChart); };
+            statusChart.options.animation.onProgress = () => { drawPieLines(statusChart); };
+            statusChart.update();
+
+            window.addEventListener("resize", () => setTimeout(() => drawPieLines(statusChart), 50));
+
+            // Timeline chart
+            const timelineCtx = document.getElementById('timelineChart').getContext('2d');
+            var ticketsByDate = @Html.Raw(Json.Serialize(ViewBag.TicketsByDate));
+            var labels = ticketsByDate.map(function (t) { return t.date; });
+            var data = ticketsByDate.map(function (t) { return t.count; });
+
+            const timelineChart = new Chart(timelineCtx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Tickets Created',
+                        data: data,
+                        borderColor: '#6366f1',
+                        backgroundColor: timelineCtx.createLinearGradient(0, 0, 0, 262.5), /* 350 * 0.75 */
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#6366f1',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2.25, /* 3 * 0.75 */
+                        pointRadius: 4.5, /* 6 * 0.75 */
+                        pointHoverRadius: 6, /* 8 * 0.75 */
+                        pointHoverBackgroundColor: '#8b5cf6',
+                        pointHoverBorderColor: '#ffffff',
+                        pointHoverBorderWidth: 2.25 /* 3 * 0.75 */
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
+                    scales: {
+                        x: {
+                            border: { display: false },
+                            grid: { display: false },
+                            ticks: {
+                                font: { size: 9, weight: '500' }, /* 12 * 0.75 */
+                                color: 'rgba(248, 250, 252, 0.7)',
+                                padding: 7.5 /* 10 * 0.75 */
+                            }
+                        },
+                        y: {
+                            border: { display: false },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)',
+                                lineWidth: 0.75 /* 1 * 0.75 */
+                            },
+                            ticks: {
+                                font: { size: 9, weight: '500' }, /* 12 * 0.75 */
+                                color: 'rgba(248, 250, 252, 0.7)',
+                                padding: 7.5, /* 10 * 0.75 */
+                                stepSize: 1
+                            },
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleColor: 'rgba(248, 250, 252, 1)',
+                            bodyColor: 'rgba(248, 250, 252, 0.8)',
+                            borderColor: 'rgba(99, 102, 241, 0.3)',
+                            borderWidth: 0.75, /* 1 * 0.75 */
+                            cornerRadius: 9, /* 12 * 0.75 */
+                            padding: 12, /* 16 * 0.75 */
+                            titleFont: { size: 10.5, weight: '600' }, /* 14 * 0.75 */
+                            bodyFont: { size: 9.75 } /* 13 * 0.75 */
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+
+            // Card hover
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-6px) scale(1.02)'; /* -8px * 0.75 */
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -37.5px 0px' /* -50px * 0.75 */
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.stat-card, .chart-card').forEach(card => {
+                observer.observe(card);
+            });
+        </script>
+    }
+</body>
+</html>

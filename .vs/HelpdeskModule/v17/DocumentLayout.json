@@ -1,0 +1,581 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\helpdeskmodule.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:helpdeskmodule.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\models\\employeeregistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:models\\employeeregistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\account\\viewusers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\account\\viewusers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\account\\edituser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\account\\edituser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\controllers\\servicetrackerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:controllers\\servicetrackerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\servicetrackers\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\servicetrackers\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\servicetrackers\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\servicetrackers\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\models\\servicetracker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:models\\servicetracker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\home\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\home\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\shared\\_layoutwithsidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\shared\\_layoutwithsidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\servicetrackers\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\servicetrackers\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\servicetrackers\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\servicetrackers\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\account\\logout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\account\\logout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\servicetrackers\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\servicetrackers\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\controllers\\testcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:controllers\\testcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\models\\enums.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:models\\enums.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\models\\empmaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:models\\empmaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\migrations\\20250621072037_updateservicetrackersforempmaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:migrations\\20250621072037_updateservicetrackersforempmaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Migrations\\20250621070616_UpdateServiceTrackersForEmpMaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20250621070616_UpdateServiceTrackersForEmpMaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Migrations\\20250621065119_UpdateServiceTrackersForEmpMaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20250621065119_UpdateServiceTrackersForEmpMaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\account\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\account\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\views\\test\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:views\\test\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|d:\\completed\\build issue\\service-tracker-module\\helpdeskmodule\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{4BC81EAC-6CB0-495C-9087-510FE1DC84C5}|HelpdeskModule.csproj|solutionrelative:wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\155559\\.nuget\\packages\\epplus\\7.6.0\\readme.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\API\\HelpdeskModule\\Migrations\\20250212051011_UpdateEmployeeRegistrationModel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Register.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "Views\\Account\\Register.cshtml",
+              "ViewState": "AQIAAJ0AAAAAAAAAAAAkwLUAAAAiAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-12T05:43:07.209Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA0AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-02-12T04:32:01.036Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AQIAAEoAAAAAAAAAAAAAAGIAAAAGAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-12T04:37:04.458Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "EmployeeRegistration.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Models\\EmployeeRegistration.cs",
+              "RelativeDocumentMoniker": "Models\\EmployeeRegistration.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Models\\EmployeeRegistration.cs",
+              "RelativeToolTip": "Models\\EmployeeRegistration.cs",
+              "ViewState": "AQIAABUAAAAAAAAAAADwvywAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-12T04:49:25.86Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HelpdeskModule.csproj",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\HelpdeskModule.csproj",
+              "RelativeDocumentMoniker": "HelpdeskModule.csproj",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\HelpdeskModule.csproj",
+              "RelativeToolTip": "HelpdeskModule.csproj",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABYAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-04-07T09:30:20.43Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "EditUser.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Account\\EditUser.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\EditUser.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Account\\EditUser.cshtml",
+              "RelativeToolTip": "Views\\Account\\EditUser.cshtml",
+              "ViewState": "AQIAAK4AAAAAAAAAAAAkwMUAAAAeAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-14T03:39:26.632Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ViewUsers.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Account\\ViewUsers.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\ViewUsers.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Account\\ViewUsers.cshtml",
+              "RelativeToolTip": "Views\\Account\\ViewUsers.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAMUAAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-14T03:38:46.713Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AQIAAEICAAAAAAAAAAAswFsCAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-12T10:15:56.87Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ServiceTrackersController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Controllers\\ServiceTrackersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ServiceTrackersController.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Controllers\\ServiceTrackersController.cs",
+              "RelativeToolTip": "Controllers\\ServiceTrackersController.cs",
+              "ViewState": "AQIAAFICAAAAAAAAAAAuwE8BAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-12T05:53:10.284Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AQIAAPYAAAAAAAAAAAAswA8BAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-12T05:41:51.572Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "BaseController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Controllers\\BaseController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BaseController.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Controllers\\BaseController.cs",
+              "RelativeToolTip": "Controllers\\BaseController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA0AAAAsAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-12T05:46:21.786Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\ServiceTrackers\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\ServiceTrackers\\Edit.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\ServiceTrackers\\Edit.cshtml",
+              "RelativeToolTip": "Views\\ServiceTrackers\\Edit.cshtml",
+              "ViewState": "AQIAAAEBAAAAAAAAAAAswBIBAAAYAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-14T04:22:20.857Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\ServiceTrackers\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\ServiceTrackers\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\ServiceTrackers\\Index.cshtml",
+              "RelativeToolTip": "Views\\ServiceTrackers\\Index.cshtml",
+              "ViewState": "AQIAALECAAAAAAAAAAAswMACAABNAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-12T10:09:12.912Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\ServiceTrackers\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\ServiceTrackers\\Details.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\ServiceTrackers\\Details.cshtml",
+              "RelativeToolTip": "Views\\ServiceTrackers\\Details.cshtml",
+              "ViewState": "AQIAABEBAAAAAAAAAAAswB4BAAAeAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-14T03:53:44.787Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ServiceTracker.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Models\\ServiceTracker.cs",
+              "RelativeDocumentMoniker": "Models\\ServiceTracker.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Models\\ServiceTracker.cs",
+              "RelativeToolTip": "Models\\ServiceTracker.cs",
+              "ViewState": "AQIAAB0AAAAAAAAAAAA6wDYAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-12T04:47:10.435Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "_LayoutWithSidebar.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Shared\\_LayoutWithSidebar.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_LayoutWithSidebar.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Shared\\_LayoutWithSidebar.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_LayoutWithSidebar.cshtml",
+              "ViewState": "AQIAABsAAAAAAAAAAAAAAIIAAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-18T10:37:51.351Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AQIAABUAAAAAAAAAAAAYwEEAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-12T05:47:20.264Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Home\\Error.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Error.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Home\\Error.cshtml",
+              "RelativeToolTip": "Views\\Home\\Error.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-11T04:26:44.451Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Home\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Dashboard.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Home\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Home\\Dashboard.cshtml",
+              "ViewState": "AQIAAJUCAAAAAAAAAAAkwK4CAABKAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-12T10:17:52.959Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\ServiceTrackers\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Views\\ServiceTrackers\\Delete.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\ServiceTrackers\\Delete.cshtml",
+              "RelativeToolTip": "Views\\ServiceTrackers\\Delete.cshtml",
+              "ViewState": "AQIAAP8AAAAAAAAAAAAswBQBAAANAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-14T11:54:25.957Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Logout.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Account\\Logout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Logout.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Account\\Logout.cshtml",
+              "RelativeToolTip": "Views\\Account\\Logout.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAB0AAAAOAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-18T06:25:59.721Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Views\\Account\\Login.cshtml",
+              "ViewState": "AQIAAIABAAAAAAAAAAAYwJEBAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-12T05:41:01.397Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AQIAACkAAAAAAAAAAAAAAFAAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-12T04:36:13.562Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\ServiceTrackers\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\ServiceTrackers\\Create.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\ServiceTrackers\\Create.cshtml",
+              "RelativeToolTip": "Views\\ServiceTrackers\\Create.cshtml",
+              "ViewState": "AQIAAAcBAAAAAAAAAAAYwC4BAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-12T05:54:40.901Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "TestController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Controllers\\TestController.cs",
+              "RelativeDocumentMoniker": "Controllers\\TestController.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Controllers\\TestController.cs",
+              "RelativeToolTip": "Controllers\\TestController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAcAAAAwAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-12T04:59:22.436Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "EmpMaster.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Models\\EmpMaster.cs",
+              "RelativeDocumentMoniker": "Models\\EmpMaster.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Models\\EmpMaster.cs",
+              "RelativeToolTip": "Models\\EmpMaster.cs",
+              "ViewState": "AQIAAEsAAAAAAAAAAAAowFgAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-21T06:09:58.789Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Enums.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Models\\Enums.cs",
+              "RelativeDocumentMoniker": "Models\\Enums.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Models\\Enums.cs",
+              "RelativeToolTip": "Models\\Enums.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABgAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-12T09:22:16.85Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "20250621070616_UpdateServiceTrackersForEmpMaster.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Migrations\\20250621070616_UpdateServiceTrackersForEmpMaster.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250621070616_UpdateServiceTrackersForEmpMaster.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Migrations\\20250621070616_UpdateServiceTrackersForEmpMaster.cs",
+              "RelativeToolTip": "Migrations\\20250621070616_UpdateServiceTrackersForEmpMaster.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAABGAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-21T07:06:16.455Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "20250621072037_UpdateServiceTrackersForEmpMaster.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Migrations\\20250621072037_UpdateServiceTrackersForEmpMaster.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250621072037_UpdateServiceTrackersForEmpMaster.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Migrations\\20250621072037_UpdateServiceTrackersForEmpMaster.cs",
+              "RelativeToolTip": "Migrations\\20250621072037_UpdateServiceTrackersForEmpMaster.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAuwAgAAAAZAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-21T07:20:38.238Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "20250621065119_UpdateServiceTrackersForEmpMaster.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Migrations\\20250621065119_UpdateServiceTrackersForEmpMaster.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250621065119_UpdateServiceTrackersForEmpMaster.cs",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Migrations\\20250621065119_UpdateServiceTrackersForEmpMaster.cs",
+              "RelativeToolTip": "Migrations\\20250621065119_UpdateServiceTrackersForEmpMaster.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-21T06:51:20.476Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "ChangePassword.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Account\\ChangePassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\ChangePassword.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Account\\ChangePassword.cshtml",
+              "RelativeToolTip": "Views\\Account\\ChangePassword.cshtml",
+              "ViewState": "AQIAAJ0AAAAAAAAAAAAkwL4AAAAPAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-12T05:44:56.918Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Test\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Test\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\Views\\Test\\Index.cshtml",
+              "RelativeToolTip": "Views\\Test\\Index.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABYAAAAIAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-12T05:01:03.04Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "site.css",
+              "DocumentMoniker": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\site.css",
+              "ToolTip": "D:\\COMPLETED\\build issue\\Service-Tracker-Module\\HelpdeskModule\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "wwwroot\\css\\site.css",
+              "ViewState": "AQIAAAIAAAAAAAAAAAAIwBIAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-02-17T10:17:00.46Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "readme.txt",
+              "DocumentMoniker": "C:\\Users\\155559\\.nuget\\packages\\epplus\\7.6.0\\readme.txt",
+              "ToolTip": "C:\\Users\\155559\\.nuget\\packages\\epplus\\7.6.0\\readme.txt",
+              "ViewState": "AQIAADwAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-02-15T04:15:22.11Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "20250212051011_UpdateEmployeeRegistrationModel.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\API\\HelpdeskModule\\Migrations\\20250212051011_UpdateEmployeeRegistrationModel.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\contactlyapp\\API\\HelpdeskModule\\Migrations\\20250212051011_UpdateEmployeeRegistrationModel.cs",
+              "ToolTip": "D:\\contactlyapp\\API\\HelpdeskModule\\Migrations\\20250212051011_UpdateEmployeeRegistrationModel.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\contactlyapp\\API\\HelpdeskModule\\Migrations\\20250212051011_UpdateEmployeeRegistrationModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-12T05:10:11.685Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+﻿@model HelpdeskModule.Models.ServiceTracker
+@{
+    ViewData["Title"] = "Ticket Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details - HelpdeskModule</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --dark: #1e1e2e;
+            --darker: #161622;
+            --light: #f8f9fa;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ffc107;
+            --card-bg: rgba(30, 30, 46, 0.85);
+            --card-border: rgba(255, 255, 255, 0.15);
+            --glow: rgba(72, 149, 239, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 15px; /* 20px * 0.75 */
+        }
+
+        .container {
+            max-width: 750px; /* 1000px * 0.75 */
+            margin: 15px auto; /* 20px * 0.75 */
+            padding: 15px; /* 20px * 0.75 */
+            background: var(--card-bg);
+            backdrop-filter: blur(11.25px); /* 15px * 0.75 */
+            border-radius: 12px; /* 16px * 0.75 */
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), inset 0 0.75px 1.5px rgba(255, 255, 255, 0.1); /* 8px * 0.75, 32px * 0.75, 1px * 0.75, 2px * 0.75 */
+            border: 0.75px solid var(--card-border); /* 1px * 0.75 */
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-6px); /* -8px * 0.75 */
+            box-shadow: 0 9px 18px rgba(0, 0, 0, 0.7), 0 0 15px var(--glow); /* 12px * 0.75, 24px * 0.75, 20px * 0.75 */
+        }
+
+        h2 {
+            font-size: 1.5rem; /* 2rem * 0.75 */
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent), #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px; /* 20px * 0.75 */
+            text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.3); /* 2px * 0.75, 4px * 0.75 */
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .alert {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(7.5px); /* 10px * 0.75 */
+            border-radius: 6px; /* 8px * 0.75 */
+            padding: 9px; /* 12px * 0.75 */
+            margin: 11.25px 0; /* 15px * 0.75 */
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .alert-success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 0.75px solid rgba(76, 175, 80, 0.5); /* 1px * 0.75 */
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        .alert-danger {
+            background: rgba(244, 67, 54, 0.2);
+            border: 0.75px solid rgba(244, 67, 54, 0.5); /* 1px * 0.75 */
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* 200px * 0.75 */
+            gap: 7.5px; /* 10px * 0.75 */
+            margin-bottom: 15px; /* 20px * 0.75 */
+        }
+
+        .grid-row {
+            display: contents;
+            animation: fadeInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .grid-row:nth-child(1) { animation-delay: 0.1s; }
+        .grid-row:nth-child(2) { animation-delay: 0.2s; }
+        .grid-row:nth-child(3) { animation-delay: 0.3s; }
+        .grid-row:nth-child(4) { animation-delay: 0.4s; }
+        .grid-row:nth-child(5) { animation-delay: 0.5s; }
+        .grid-row:nth-child(6) { animation-delay: 0.6s; }
+        .grid-row:nth-child(7) { animation-delay: 0.7s; }
+        .grid-row:nth-child(8) { animation-delay: 0.8s; }
+
+        .grid-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 0.75px solid var(--card-border); /* 1px * 0.75 */
+            border-radius: 6px; /* 8px * 0.75 */
+            padding: 7.5px; /* 10px * 0.75 */
+            transition: background 0.3s ease;
+        }
+
+        .grid-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .grid-item label {
+            font-weight: 600;
+            font-size: 0.7125rem; /* 0.95rem * 0.75 */
+            color: var(--light);
+            background: linear-gradient(to right, var(--accent), var(--light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: block;
+            margin-bottom: 3.75px; /* 5px * 0.75 */
+        }
+
+        .grid-item span, .grid-item a {
+            font-size: 0.675rem; /* 0.9rem * 0.75 */
+            color: var(--light);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .badge {
+            padding: 4.5px 9px; /* 6px * 0.75, 12px * 0.75 */
+            font-size: 0.675rem; /* 0.9rem * 0.75 */
+            border-radius: 4.5px; /* 6px * 0.75 */
+            font-weight: 500;
+        }
+
+        .badge.bg-success {
+            background: var(--success);
+            color: var(--light);
+        }
+
+        .badge.bg-warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .badge.bg-secondary {
+            background: var(--secondary);
+            color: var(--light);
+        }
+
+        .btn {
+            border: none;
+            padding: 7.5px 11.25px; /* 10px * 0.75, 15px * 0.75 */
+            border-radius: 6px; /* 8px * 0.75 */
+            font-size: 0.75rem; /* 1rem * 0.75 */
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 7.5px; /* 10px * 0.75 */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary, .btn-info {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light);
+        }
+
+        .btn-primary:hover, .btn-info:hover {
+            transform: translateY(-2.25px); /* -3px * 0.75 */
+            box-shadow: 0 4.5px 9px rgba(0, 0, 0, 0.5), 0 0 11.25px var(--glow); /* 6px * 0.75, 12px * 0.75, 15px * 0.75 */
+        }
+
+        .btn-primary:active, .btn-info:active {
+            transform: translateY(0);
+            box-shadow: 0 2.25px 4.5px rgba(0, 0, 0, 0.4); /* 3px * 0.75, 6px * 0.75 */
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 0.75px solid var(--card-border); /* 1px * 0.75 */
+            color: var(--light);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2.25px); /* -3px * 0.75 */
+            box-shadow: 0 4.5px 9px rgba(0, 0, 0, 0.5); /* 6px * 0.75, 12px * 0.75 */
+        }
+
+        .fa {
+            margin-right: 6px; /* 8px * 0.75 */
+        }
+
+        .text-muted {
+            color: rgba(255, 255, 255, 0.7) !important;
+        }
+
+        @@media (max-width: 576px) { /* 768px * 0.75 */
+            .container {
+                padding: 11.25px; /* 15px * 0.75 */
+                margin: 11.25px auto; /* 15px * 0.75 */
+            }
+
+            h2 {
+                font-size: 1.35rem; /* 1.8rem * 0.75 */
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-item {
+                padding: 6px; /* 8px * 0.75 */
+            }
+
+            .btn {
+                padding: 6px 9px; /* 8px * 0.75, 12px * 0.75 */
+                font-size: 0.7125rem; /* 0.95rem * 0.75 */
+            }
+        }
+
+        @@media (max-width: 360px) { /* 480px * 0.75 */
+            .container {
+                padding: 7.5px; /* 10px * 0.75 */
+            }
+
+            h2 {
+                font-size: 1.2rem; /* 1.6rem * 0.75 */
+            }
+
+            .grid-item label {
+                font-size: 0.675rem; /* 0.9rem * 0.75 */
+            }
+
+            .grid-item span, .grid-item a {
+                font-size: 0.6375rem; /* 0.85rem * 0.75 */
+            }
+
+            .btn {
+                padding: 4.5px 7.5px; /* 6px * 0.75, 10px * 0.75 */
+                font-size: 0.675rem; /* 0.9rem * 0.75 */
+                margin-right: 3.75px; /* 5px * 0.75 */
+            }
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(22.5px); } /* 30px * 0.75 */
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @@keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); } /* 20px * 0.75 */
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @@-webkit-keyframes fadeInUp {
+            from { opacity: 0; -webkit-transform: translateY(15px); } /* 20px * 0.75 */
+            to { opacity: 1; -webkit-transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Ticket Details</h2>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (Model == null)
+        {
+            <div class="alert alert-danger">
+                Ticket not found.
+            </div>
+            <a asp-action="Index" class="btn btn-primary"><i class="fa fa-arrow-left"></i> Back to List</a>
+        }
+        else
+        {
+            <div class="details-grid">
+                <!-- Group 1: TicketID, EmployeeID, EMP_NAME -->
+                <div class="grid-row">
+                    <div class="grid-item">
+                        <label>Ticket ID</label>
+                        <span>@Model.TicketID</span>
+                    </div>
+                    <div class="grid-item">
+                        <label>Employee ID</label>
+                        <span>@Model.EmployeeID</span>
+                    </div>
+                    <div class="grid-item">
+                        <label>Employee Name</label>
+                        <span>@(Model.EMP_NAME ?? "Unknown")</span>
+                    </div>
+                </div>
+                <!-- Group 2: Phone, Department, Branch -->
+                <div class="grid-row">
+                    <div class="grid-item">
+                        <label>Phone</label>
+                        <span>@(Model.PHONE ?? "N/A")</span>
+                    </div>
+                    <div class="grid-item">
+                        <label>Department</label>
+                        <span>@(Model.DEPARTMENT ?? "N/A")</span>
+                    </div>
+                    <div class="grid-item">
+                        <label>Branch</label>
+                        <span>@(Model.BRANCH ?? "N/A")</span>
+                    </div>
+                </div>
+                <!-- Group 3: Email, ProblemType, SubCategory -->
+                <div class="grid-row">
+                    <div class="grid-item">
+                        <label>Email</label>
+                        <span>@(Model.MAILID ?? "N/A")</span>
+                    </div>
+                    <div class="grid-item">
+                        <label>Problem Type</label>
+                        <span>@Model.ProblemType</span>
+                    </div>
+                    <div class="grid-item">
+                        <label>Sub-Category</label>
+                        <span>@Model.SubCategory</span>
+                    </div>
+                </div>
+                <!-- Group 4: Description -->
+                <div class="grid-row">
+                    <div class="grid-item full-width">
+                        <label>Description</label>
+                        <span>@(Model.Description ?? "No description provided")</span>
+                    </div>
+                </div>
+                <!-- Group 5: Status, SubmissionDate, HoldDate -->
+                <div class="grid-row">
+                    <div class="grid-item">
+                        <label>Status</label>
+                        @if (Model.Resolved == 'Y')
+                        {
+                            <span class="badge bg-success">Resolved</span>
+                        }
+                        else if (Model.Hold == 'Y')
+                        {
+                            <span class="badge bg-warning">On Hold</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Pending</span>
+                        }
+                    </div>
+                    <div class="grid-item">
+                        <label>Submission Date</label>
+                        <span>@Model.SubmissionDate.ToString("dd/MM/yyyy HH:mm")</span>
+                    </div>
+                    <div class="grid-item">
+                        <label>Hold Date</label>
+                        <span>@(Model.HoldDate?.ToString("dd/MM/yyyy HH:mm") ?? "N/A")</span>
+                    </div>
+                </div>
+                <!-- Group 6: ResolvedDate, ResolvedByEmployeeID -->
+                <div class="grid-row">
+                    <div class="grid-item">
+                        <label>Resolved Date</label>
+                        <span>@(Model.ResolvedDate?.ToString("dd/MM/yyyy HH:mm") ?? "N/A")</span>
+                    </div>
+                    <div class="grid-item">
+                        <label>Resolved By Employee ID</label>
+                        <span>@(Model.ResolvedByEmployeeID?.ToString() ?? "N/A")</span>
+                    </div>
+                </div>
+                <!-- Group 7: ResolutionComment -->
+                <div class="grid-row">
+                    <div class="grid-item full-width">
+                        <label>Comment</label>
+                        <span>@(Model.ResolutionComment ?? "No comment")</span>
+                    </div>
+                </div>
+                <!-- Group 8: File -->
+                <div class="grid-row">
+                    <div class="grid-item full-width">
+                        <label>File</label>
+                        @if (Model.FileData != null && !string.IsNullOrEmpty(Model.FileName))
+                        {
+                            <a asp-action="DownloadFile" asp-route-id="@Model.TicketID" class="btn btn-info btn-sm">
+                                <i class="fa fa-download"></i> @Model.FileName
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No file</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-3 d-flex justify-content-center gap-2.25"> 
+                <a asp-action="Edit" asp-route-id="@Model.TicketID" class="btn btn-primary"><i class="fa fa-edit"></i> Edit</a>
+                <a asp-action="UpdateStatus" asp-route-ticketId="@Model.TicketID" asp-route-currentStatus="@(Model.Resolved == 'Y' ? "Resolved" : Model.Hold == 'Y' ? "Hold" : "Pending")" class="btn btn-primary">
+                    <i class="fa fa-sync"></i> Update Status
+                </a>
+                <a asp-action="Index" class="btn btn-primary"><i class="fa fa-arrow-left"></i> Back to List</a>
+            </div>
+        }
+    </div>
+
+    @section Scripts {
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+        <script>
+            $(document).ready(function () {
+                try {
+                    console.log('Details page loaded.');
+
+                    // Ensure loading overlay is removed
+                    $('#loadingOverlay').remove();
+                    console.log('Loading overlay removed.');
+
+                    // Fade out alerts
+                    $('.alert-success, .alert-danger').delay(2250).fadeOut(); /* 3000 * 0.75 */
+
+                    // Log button clicks for debugging
+                    $('.btn').on('click', function () {
+                        console.log('Button clicked: ' + $(this).text());
+                    });
+                } catch (error) {
+                    console.error('Error in Details page script: ' + error.message);
+                    alert('Script error: ' + error.message);
+                }
+            });
+        </script>
+    }
+</body>
+</html>
